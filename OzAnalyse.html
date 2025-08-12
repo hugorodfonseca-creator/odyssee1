@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyse - Oz | L'Odyssée Juridique</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Open+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --noir: #121212;
+            --gris-anthracite: #2c2c2c;
+            --rouge-bordeaux: #8a1a1a;
+            --or-vieilli: #c5a880;
+            --bleu-acier: #4a6572;
+            --gris-ardoise: #5c6b73;
+            --gris-clair: #d8d8d8;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--noir);
+            color: var(--gris-clair);
+            line-height: 1.8;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none" stroke="%234a6572" stroke-width="0.2" stroke-opacity="0.1" stroke-dasharray="2,2"/></svg>');
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+        }
+        
+        .banner {
+            width: 100%;
+            height: 300px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            background: linear-gradient(45deg, var(--gris-anthracite), var(--rouge-bordeaux));
+            border-bottom: 4px solid var(--or-vieilli);
+        }
+        
+        .banner:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(90deg, transparent 49%, rgba(0,0,0,0.2) 50%, transparent 51%),
+                linear-gradient(0deg, transparent 49%, rgba(0,0,0,0.2) 50%, transparent 51%);
+            background-size: 30px 30px;
+            opacity: 0.3;
+        }
+        
+        .banner-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 20px;
+            max-width: 80%;
+            border: 1px solid var(--or-vieilli);
+            background: rgba(18, 18, 18, 0.7);
+            box-shadow: 0 0 30px rgba(0,0,0,0.7);
+        }
+        
+        .banner-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--gris-clair);
+            margin: 0 0 10px 0;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        .banner-subtitle {
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1.2rem;
+            color: var(--or-vieilli);
+            max-width: 600px;
+            margin: 0 auto;
+            font-style: italic;
+        }
+        
+        .article-meta {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--gris-ardoise);
+            color: var(--gris-ardoise);
+            font-size: 0.9rem;
+        }
+        
+        .article-content {
+            background: var(--gris-anthracite);
+            padding: 50px;
+            border-radius: 4px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.4);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--gris-ardoise);
+        }
+        
+        .article-content:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--rouge-bordeaux), var(--or-vieilli));
+        }
+        
+        .section {
+            margin-bottom: 60px;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: var(--or-vieilli);
+            margin-top: 0;
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: var(--rouge-bordeaux);
+        }
+        
+        .section-icon {
+            position: absolute;
+            top: -10px;
+            right: 0;
+            font-size: 3rem;
+            color: rgba(138, 26, 26, 0.2);
+            opacity: 0.7;
+            z-index: 0;
+        }
+        
+        .quote {
+            padding: 30px;
+            background: rgba(74, 101, 114, 0.2);
+            border-left: 4px solid var(--rouge-bordeaux);
+            margin: 30px 0;
+            font-style: italic;
+            position: relative;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: var(--gris-clair);
+        }
+        
+        .quote:before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 4rem;
+            font-family: serif;
+            color: var(--rouge-bordeaux);
+            opacity: 0.3;
+            line-height: 1;
+        }
+        
+        .quote-author {
+            display: block;
+            text-align: right;
+            font-size: 1rem;
+            margin-top: 15px;
+            font-style: normal;
+            color: var(--or-vieilli);
+            font-family: 'Open Sans', sans-serif;
+        }
+        
+        .dual-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .comparison {
+            background: rgba(197, 168, 128, 0.1);
+            padding: 30px;
+            border-radius: 4px;
+            border: 1px solid var(--gris-ardoise);
+        }
+        
+        .comparison-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            margin-top: 0;
+            border-bottom: 1px solid var(--rouge-bordeaux);
+            padding-bottom: 10px;
+            color: var(--or-vieilli);
+        }
+        
+        .character-box {
+            background: linear-gradient(45deg, rgba(18, 18, 18, 0.5), rgba(74, 101, 114, 0.3));
+            padding: 25px;
+            border-radius: 4px;
+            margin: 30px 0;
+            border: 1px solid var(--gris-ardoise);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .character-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--or-vieilli);
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .conclusion {
+            background: linear-gradient(to right, rgba(138, 26, 26, 0.1), rgba(197, 168, 128, 0.1));
+            padding: 40px;
+            border-radius: 4px;
+            margin: 60px 0 30px;
+            border-left: 4px solid var(--or-vieilli);
+            position: relative;
+        }
+        
+        .conclusion:before {
+            content: '✹';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 2rem;
+            color: var(--or-vieilli);
+        }
+        
+        .conclusion-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            margin-top: 0;
+            color: var(--or-vieilli);
+        }
+        
+        .tribes-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .tribe {
+            background: rgba(44, 44, 44, 0.7);
+            padding: 20px;
+            border-radius: 4px;
+            border-top: 3px solid var(--or-vieilli);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .tribe-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            margin-top: 0;
+            color: var(--gris-clair);
+            border-bottom: 1px solid var(--gris-ardoise);
+            padding-bottom: 10px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 30px;
+            color: var(--gris-ardoise);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--gris-ardoise);
+        }
+        
+        .highlight {
+            color: var(--or-vieilli);
+            font-weight: 500;
+        }
+        
+        ul {
+            padding-left: 20px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+            position: relative;
+        }
+        
+        li:before {
+            content: '•';
+            color: var(--rouge-bordeaux);
+            position: absolute;
+            left: -15px;
+        }
+
+        @media (max-width: 768px) {
+            .banner {
+                height: 250px;
+            }
+            .banner-title {
+                font-size: 2.5rem;
+            }
+            .article-content {
+                padding: 30px 20px;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .dual-column {
+                grid-template-columns: 1fr;
+            }
+            .quote {
+                padding: 20px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="banner">
+        <div class="banner-content">
+            <h1 class="banner-title">OZ</h1>
+            <p class="banner-subtitle">L'implacable laboratoire du contrat social</p>
+        </div>
+    </div>
+    
+    <div class="article-meta">
+        <div><i class="fas fa-user-circle"></i> Par le Comité de rédaction</div>
+        <div><i class="fas fa-calendar-alt"></i> 11 août 2025</div>
+    </div>
+    
+    <div class="article-content">
+        <div class="section">
+            <h2 class="section-title">La prison comme théâtre social</h2>
+            <i class="fas fa-theater-masks section-icon"></i>
+            <p>La série <span class="highlight">Oz</span>, créée par Tom Fontana, transforme la prison d'État fictive d'Oswald en un laboratoire sociologique implacable. Derrière les barreaux, le concept de liberté se réinvente : ce n'est plus l'absence de contraintes physiques, mais la possibilité de négocier des espaces d'autonomie au sein d'un système totalitaire.</p>
+            
+            <p>L'unité expérimentale "Emerald City" devient une micro-société où se rejouent les fondamentaux du contrat social :</p>
+            
+            <ul>
+                <li>La recherche permanente d'<span class="highlight">équilibre des pouvoirs</span> entre groupes ethniques et criminels</li>
+                <li>La tension constante entre <span class="highlight">ordre institutionnel</span> et <span class="highlight">auto-gestion détenue</span></li>
+                <li>La réinvention des <span class="highlight">codes moraux</span> dans un environnement où la loi officielle est constamment contournée</li>
+            </ul>
+            
+            <div class="quote">
+                En prison, la liberté c'est l'espace que les autres vous laissent. Parfois trois mètres carrés, parfois moins.
+                <span class="quote-author">Kareem Saïd, personnage d'Oz</span>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">Le contrat social en milieu carcéral</h2>
+            <i class="fas fa-handshake section-icon"></i>
+            <p>Dans l'univers d'Oz, le contrat social n'est pas un concept abstrait mais une nécessité de survie quotidienne. Cette négociation permanente prend plusieurs formes :</p>
+            
+            <div class="dual-column">
+                <div class="comparison">
+                    <h3 class="comparison-title"><i class="fas fa-scale-balanced"></i> Le contrat officiel</h3>
+                    <p>Représenté par Tim McManus et l'administration, il promeut la réhabilitation par l'éducation et la responsabilisation. Ce contrat "idéaliste" se heurte constamment aux réalités carcérales et aux compromis nécessaires.</p>
+                </div>
+                <div class="comparison">
+                    <h3 class="comparison-title"><i class="fas fa-skull"></i> Les contrats parallèles</h3>
+                    <p>Chaque groupe (mafia italienne, gangs latinos, aryens, musulmans) impose sa propre loi. Ces micro-contrats fondés sur la loyauté ethnique ou criminelle créent un système juridique parallèle avec ses règles et ses sanctions.</p>
+                </div>
+            </div>
+            
+            <div class="character-box">
+                <h3 class="character-title"><i class="fas fa-user"></i> Les architectes du contrat</h3>
+                <p><strong>Tim McManus</strong> - Incarne l'idéalisme réformateur. Son unité expérimentale tente d'appliquer les principes des Lumières en milieu carcéral, avec des résultats mitigés.</p>
+                <p><strong>Kareem Saïd</strong> - Le révolutionnaire qui tente d'imposer un contrat basé sur l'idéologie plutôt que sur l'appartenance ethnique, créant une troisième voie instable.</p>
+                <p><strong>Les mafias</strong> - Proposent un contrat fondé sur la loyauté et la protection mutuelle, reproduisant à l'intérieur les structures criminelles extérieures.</p>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">La sociologie des tribus</h2>
+            <i class="fas fa-users section-icon"></i>
+            <p>Oz dépeint avec une cruelle lucidité la fragmentation sociale en milieu carcéral. Les différents groupes constituent des micro-sociétés avec leurs lois, hiérarchies et systèmes de valeurs :</p>
+            
+            <div class="tribes-container">
+                <div class="tribe">
+                    <h3 class="tribe-title">Les Aryens</h3>
+                    <p>Contrat fondé sur la pureté raciale et la violence ritualisée. Leur système repose sur une hiérarchie militaire stricte et une idéologie d'exclusion.</p>
+                </div>
+                <div class="tribe">
+                    <h3 class="tribe-title">Les Italiens</h3>
+                    <p>Structure mafieuse traditionnelle basée sur l'honneur, la famille et les réseaux extérieurs. Leur contrat implique loyauté absolue et silence.</p>
+                </div>
+                <div class="tribe">
+                    <h3 class="tribe-title">Les Latinos</h3>
+                    <p>Organisation autour de codes de rue et de loyautés territoriales. Leur contrat repose sur la défense mutuelle contre les autres groupes.</p>
+                </div>
+                <div class="tribe">
+                    <h3 class="tribe-title">Les Musulmans</h3>
+                    <p>Groupe autour de Kareem Saïd proposant un contrat idéologique transcendant les appartenances ethniques, fondé sur la discipline et la résistance.</p>
+                </div>
+            </div>
+            
+            <p>Chaque tribu développe ses propres mécanismes de régulation interne, créant un <span class="highlight">système juridique parallèle</span> qui coexiste - et souvent contredit - le système officiel de la prison.</p>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">Pulsions et limites du contrat</h2>
+            <i class="fas fa-brain section-icon"></i>
+            <p>La série explore sans concession les tensions entre pulsions individuelles et nécessité du contrat social :</p>
+            
+            <div class="character-box">
+                <h3 class="character-title"><i class="fas fa-fire"></i> L'effondrement du contrat : Tobias Beecher</h3>
+                <p>L'arc tragique de Beecher illustre la fragilité du contrat social en milieu carcéral. Son parcours de juriste respectueux des lois à détenu brisé puis criminel montre comment l'environnement carcéral peut déconstruire les fondements mêmes de l'identité juridique.</p>
+                <p>Sa relation avec Schillinger représente la négation absolue du contrat : une dynamique de domination pure où toute réciprocité est annihilée.</p>
+            </div>
+            
+            <p>Oz démontre que le contrat social en prison est constamment menacé par :</p>
+            <ul>
+                <li>Les <span class="highlight">pulsions violentes</span> qui échappent à tout cadre</li>
+                <li>La <span class="highlight">corruption systémique</span> des gardiens</li>
+                <li>Les <span class="highlight">alliances contre-nature</span> qui redéfinissent constamment les équilibres</li>
+                <li>L'<span class="highlight">instrumentalisation du système</span> à des fins personnelles</li>
+            </ul>
+        </div>
+        
+        <div class="conclusion">
+            <h3 class="conclusion-title">Conclusion : Les leçons d'Oz</h3>
+            <p>La série "Oz" constitue une réflexion profonde sur les fondements mêmes de la vie en société. Derrière l'apparent chaos carcéral, elle révèle :</p>
+            
+            <ul>
+                <li>L'<span class="highlight">indestructible besoin de contrat social</span>, même dans les conditions les plus hostiles</li>
+                <li>La <span class="highlight">fragilité des institutions</span> face aux pulsions humaines et aux intérêts particuliers</li>
+                <li>La <span class="highlight">capacité d'adaptation des systèmes juridiques</span> qui se reforment constamment</li>
+            </ul>
+            
+            <p>Le laboratoire carcéral d'Oz montre que la justice n'est jamais un état stable, mais un équilibre précaire entre forces opposées. La véritable leçon réside peut-être dans cette phrase de McManus : <span class="highlight">"La rédemption n'est pas un droit, c'est un privilège qu'on se construit jour après jour"</span> - métaphore d'un contrat social qui exige un engagement constant pour survivre à la barbarie.</p>
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2025 L'Odyssée Juridique - Tous droits réservés | Une exploration des architectures du droit</p>
+    </footer>
+</div>
+</body>
+</html>

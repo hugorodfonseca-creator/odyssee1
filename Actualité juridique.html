@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actualité Juridique | L'Odyssée Juridique</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Open+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --noir: #1a1a1a;
+            --beige: #f5f1e9;
+            --bleu: #5a7a98;
+            --ocre: #d28c4e;
+            --rouge: #ae3b36;
+            --blanc-transparent: rgba(255, 255, 255, 0.85);
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--beige);
+            color: var(--noir);
+            line-height: 1.8;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px 60px;
+        }
+        
+        .banner {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            margin-bottom: 40px;
+            border-bottom: 4px solid var(--ocre);
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .page-title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+        }
+        
+        .page-title h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: var(--noir);
+            margin: 0;
+            letter-spacing: 1px;
+        }
+        
+        .title-icon {
+            font-size: 3rem;
+            color: var(--ocre);
+        }
+        
+        .intro {
+            background: var(--blanc-transparent);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .intro:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--bleu), var(--ocre));
+        }
+        
+        .intro p {
+            font-size: 1.15rem;
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .news-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 40px;
+            justify-content: center;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            border-radius: 20px;
+            background-color: rgba(90, 122, 152, 0.1);
+            color: var(--bleu);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .tab.active {
+            background-color: var(--bleu);
+            color: white;
+        }
+        
+        .tab:hover:not(.active) {
+            background-color: rgba(90, 122, 152, 0.2);
+        }
+        
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .news-card {
+            background: var(--blanc-transparent);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .news-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .news-image:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.1));
+        }
+        
+        .news-content {
+            padding: 25px;
+        }
+        
+        .news-category {
+            display: inline-block;
+            padding: 4px 12px;
+            background-color: rgba(210, 140, 78, 0.15);
+            color: var(--ocre);
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+        
+        .news-card h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        
+        .news-date {
+            display: block;
+            color: #666;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+        }
+        
+        .news-card p {
+            color: #555;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+        
+        .news-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--bleu);
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .news-link i {
+            margin-left: 8px;
+            transition: transform 0.3s ease;
+        }
+        
+        .news-link:hover {
+            color: var(--ocre);
+        }
+        
+        .news-link:hover i {
+            transform: translateX(3px);
+        }
+        
+        .load-more {
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .load-more .news-link {
+            padding: 12px 30px;
+            border-radius: 4px;
+            background-color: rgba(90, 122, 152, 0.1);
+        }
+        
+        .load-more .news-link:hover {
+            background-color: rgba(90, 122, 152, 0.2);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 100px;
+            padding: 30px;
+            color: #777;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 768px) {
+            .banner {
+                height: 200px;
+            }
+            .page-title h1 {
+                font-size: 2.5rem;
+            }
+            .title-icon {
+                font-size: 2rem;
+            }
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <img src="OJ 3.png" alt="Bannière L'Odyssée Juridique" class="banner">
+    
+    <header>
+        <div class="page-title">
+            <i class="fas fa-newspaper title-icon"></i>
+            <h1>Actualité Juridique</h1>
+        </div>
+    </header>
+    
+    <div class="intro">
+        <p>Le droit est une matière vivante, en constante évolution. Cette section vous propose un décryptage des réformes législatives, des décisions marquantes et des débats qui façonnent le paysage juridique contemporain.</p>
+        
+        <p>Nos analyses mettent en perspective l'actualité juridique avec les enjeux sociétaux, tout en fournissant les clés pour comprendre les mécanismes sous-jacents.</p>
+    </div>
+    
+    <div class="news-tabs">
+        <div class="tab active">Tous les articles</div>
+        <div class="tab">Billet général</div>
+        <div class="tab">Politique</div>
+        <div class="tab">Justice</div>
+        <div class="tab">Jurisprudence</div>
+        <div class="tab">Droit international</div>
+    </div>
+    
+    <div class="news-grid">
+        <!-- Billet général -->
+        <div class="news-card">
+            <div class="news-image" style="background-image: url('https://images.unsplash.com/photo-1506459225024-1428097a7e18?auto=format&fit=crop&w=500&q=60');"></div>
+            <div class="news-content">
+                <div class="news-category">Billet général</div>
+                <h2>L'impact juridique des intelligences artificielles génératives</h2>
+                <span class="news-date">1 août 2025</span>
+                <p>Entre responsabilité algorithmique et propriété intellectuelle : état des lieux des normes émergentes en Europe.</p>
+                <a href="IAgenDroit.html" class="news-link">Lire l'article <i class="fas fa-chevron-right"></i></a>
+            </div>
+        </div>
+
+        <!-- Politique -->
+        <div class="news-card">
+            <div class="news-image" style="background-image: url('https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=500&q=60');"></div>
+            <div class="news-content">
+                <div class="news-category">Politique</div>
+                <h2>L'encadrement du télétravail (août 2025)</h2>
+                <span class="news-date">12 août 2025</span>
+                <p>Le télétravail en 2025 : état des lieux et synthèse</p>
+                <a href="Télétravail.html" class="news-link">Lire l'article <i class="fas fa-chevron-right"></i></a>
+            </div>
+        </div>
+
+        <!-- Justice -->
+        <div class="news-card">
+            <div class="news-image" style="background-image: url('https://images.unsplash.com/photo-1591076482161-26b3a4c5f86e?auto=format&fit=crop&w=500&q=60');"></div>
+            <div class="news-content">
+                <div class="news-category">Justice</div>
+                <h2>Fusion des juridictions sociales : bilan et perspectives</h2>
+                <span class="news-date">24 juin 2025</span>
+                <p>Réformes engagées depuis 2024 : la justice prud'homale évolue-t-elle vers une meilleure efficacité ?</p>
+                <a href="#" class="news-link">Lire l'article <i class="fas fa-chevron-right"></i></a>
+            </div>
+        </div>
+
+        <!-- Jurisprudence -->
+        <div class="news-card">
+            <div class="news-image" style="background-image: url('https://images.unsplash.com/photo-1585120040315-2242203f67d5?auto=format&fit=crop&w=500&q=60');"></div>
+            <div class="news-content">
+                <div class="news-category">Jurisprudence</div>
+                <h2>Réseaux sociaux et vie privée : revirement de la Cour de cassation</h2>
+                <span class="news-date">10 juin 2025</span>
+                <p>Un nouvel arrêt vient préciser les limites entre sphère professionnelle et usages numériques personnels.</p>
+                <a href="#" class="news-link">Lire l'article <i class="fas fa-chevron-right"></i></a>
+            </div>
+        </div>
+
+        <!-- Droit international -->
+        <div class="news-card">
+            <div class="news-image" style="background-image: url('https://images.unsplash.com/photo-1573497019414-cbc7e5f5f0d4?auto=format&fit=crop&w=500&q=60');"></div>
+            <div class="news-content">
+                <div class="news-category">Droit international</div>
+                <h2>Travail des plateformes : comparaison France - Brésil - Espagne</h2>
+                <span class="news-date">30 avril 2025</span>
+                <p>Vers une convergence des modèles de protection des travailleurs ubérisés ? Analyse de droit comparé.</p>
+                <a href="#" class="news-link">Lire l'article <i class="fas fa-chevron-right"></i></a>
+            </div>
+        </div>
+
+        <!-- Billet général -->
+        <div class="news-card">
+            <div class="news-image" style="background-image: url('https://images.unsplash.com/photo-1581090700227-1e8c07434e6b?auto=format&fit=crop&w=500&q=60');"></div>
+            <div class="news-content">
+                <div class="news-category">Billet général</div>
+                <h2>Droit et climat : la justice environnementale s'impose</h2>
+                <span class="news-date">18 mars 2025</span>
+                <p>Multiplication des contentieux climatiques : les juges sont-ils devenus les gardiens du climat ?</p>
+                <a href="#" class="news-link">Lire l'article <i class="fas fa-chevron-right"></i></a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="load-more">
+        <a href="#" class="news-link">Voir plus d'articles <i class="fas fa-chevron-down"></i></a>
+    </div>
+    
+    <footer>
+        <p>© 2025 L'Odyssée Juridique - Tous droits réservés | Une exploration des architectures du droit</p>
+    </footer>
+</div>
+</body>
+</html>

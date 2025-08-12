@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Droit de l'Union européenne : Un Laboratoire Juridique Unique</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --eu-blue: #003399;
+            --eu-gold: #FFCC00;
+            --eu-blue-light: #4d79ff;
+            --eu-gold-light: #ffdb4d;
+            --light-bg: #f0f5ff;
+            --section-bg: #ffffff;
+            --text: #333;
+            --border: #e0e0e0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--text);
+            background: linear-gradient(135deg, #f0f5ff 0%, #e6f0ff 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: var(--section-bg);
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(120deg, var(--eu-blue), #002266);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(255,255,255,0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        
+        h1 {
+            font-size: 2.6rem;
+            margin-bottom: 15px;
+            position: relative;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            font-weight: 300;
+            max-width: 800px;
+            margin: 0 auto;
+            color: rgba(255, 255, 255, 0.9);
+            position: relative;
+        }
+        
+        .intro {
+            background: linear-gradient(to right, #e6f7ff, #f0f8ff);
+            padding: 40px;
+            border-radius: 0 0 15px 15px;
+            margin-bottom: 30px;
+            position: relative;
+            border-top: 4px solid var(--eu-gold);
+        }
+        
+        .intro p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .highlight {
+            background: linear-gradient(to right, var(--eu-gold-light), #fff9cc);
+            padding: 3px 8px;
+            font-weight: bold;
+            color: #000;
+            border-radius: 4px;
+            border-left: 3px solid var(--eu-gold);
+        }
+        
+        .section {
+            background-color: var(--section-bg);
+            padding: 35px;
+            border-radius: 10px;
+            margin: 0 30px 40px;
+            position: relative;
+            border-left: 5px solid var(--eu-blue);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+        
+        h2 {
+            color: var(--eu-blue);
+            margin-top: 0;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border);
+            position: relative;
+            font-size: 1.8rem;
+        }
+        
+        h2::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100px;
+            height: 4px;
+            background: var(--eu-gold);
+        }
+        
+        h3 {
+            color: var(--eu-blue);
+            margin-top: 30px;
+            margin-bottom: 18px;
+            position: relative;
+            padding-left: 15px;
+        }
+        
+        h3::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--eu-gold);
+        }
+        
+        ul, ol {
+            padding-left: 30px;
+            margin-bottom: 25px;
+        }
+        
+        li {
+            margin-bottom: 12px;
+            position: relative;
+            padding-left: 15px;
+        }
+        
+        li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 8px;
+            height: 8px;
+            background: var(--eu-gold);
+            border-radius: 50%;
+        }
+        
+        .timeline-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin: 35px 0;
+        }
+        
+        .timeline-card {
+            flex: 1;
+            min-width: 300px;
+            background: #f5f9ff;
+            border-radius: 10px;
+            padding: 25px;
+            border-top: 4px solid var(--eu-blue);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+        }
+        
+        .timeline-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+        
+        .timeline-card h4 {
+            display: flex;
+            align-items: center;
+            color: var(--eu-blue);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .timeline-card h4 i {
+            margin-right: 10px;
+            color: var(--eu-gold);
+            font-size: 1.4rem;
+        }
+        
+        .institutions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 35px 0;
+        }
+        
+        .institution-card {
+            background: #f5f9ff;
+            border-radius: 10px;
+            padding: 25px;
+            border-left: 4px solid var(--eu-blue);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+        }
+        
+        .institution-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        
+        .institution-card h4 {
+            display: flex;
+            align-items: center;
+            color: var(--eu-blue);
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        
+        .institution-card h4 i {
+            margin-right: 12px;
+            background: var(--eu-gold);
+            color: var(--eu-blue);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .quote {
+            font-style: italic;
+            padding: 25px;
+            border-left: 4px solid var(--eu-gold);
+            background-color: rgba(255, 204, 0, 0.07);
+            margin: 30px 0;
+            border-radius: 0 10px 10px 0;
+            position: relative;
+        }
+        
+        .quote::before {
+            content: """;
+            position: absolute;
+            top: -20px;
+            left: 10px;
+            font-size: 5rem;
+            color: var(--eu-gold-light);
+            opacity: 0.2;
+            font-family: Georgia, serif;
+        }
+        
+        .quote p {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .quote-author {
+            text-align: right;
+            font-weight: bold;
+            color: var(--eu-blue);
+            font-style: normal;
+        }
+        
+        .principes-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 35px 0;
+        }
+        
+        .principe-card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 25px;
+            border: 2px solid var(--eu-blue-light);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        
+        .principe-card h4 {
+            display: flex;
+            align-items: center;
+            color: var(--eu-blue);
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        
+        .principe-card h4 i {
+            margin-right: 12px;
+            color: var(--eu-gold);
+            font-size: 1.4rem;
+        }
+        
+        .citizenship {
+            background: linear-gradient(to right, #fffbe6, #fffdf0);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 35px 0;
+            border: 2px solid var(--eu-gold);
+        }
+        
+        .citizenship h3 {
+            color: var(--eu-blue);
+            margin-top: 0;
+            text-align: center;
+            font-size: 1.6rem;
+        }
+        
+        .dip-container {
+            background: linear-gradient(to right, #f0f8ff, #e6f7ff);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 35px 0;
+            border-left: 4px solid var(--eu-blue);
+        }
+        
+        .comparison {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 35px 0;
+        }
+        
+        .comparison-box {
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border-top: 4px solid var(--eu-blue);
+        }
+        
+        .comparison-box h4 {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border);
+            color: var(--eu-blue);
+        }
+        
+        .conclusion {
+            background: linear-gradient(135deg, #003366, var(--eu-blue));
+            color: white;
+            padding: 50px;
+            border-radius: 15px;
+            margin: 40px 30px 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .conclusion::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" opacity="0.1"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>');
+            background-size: contain;
+            transform: translate(20%, -20%);
+        }
+        
+        .conclusion h2 {
+            color: white;
+            border-bottom: 2px solid var(--eu-gold);
+        }
+        
+        .conclusion h2::after {
+            background: var(--eu-gold);
+        }
+        
+        .conclusion ul li::before {
+            background: var(--eu-gold);
+        }
+        
+        .resources {
+            background-color: #fffae6;
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 40px;
+            border: 2px solid var(--eu-gold);
+        }
+        
+        .resources h3 {
+            color: var(--eu-blue);
+            margin-top: 0;
+            text-align: center;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+            font-size: 0.95rem;
+            border-top: 1px solid var(--border);
+            background-color: rgba(0, 0, 0, 0.02);
+        }
+        
+        @media (max-width: 768px) {
+            .section {
+                margin: 0 15px 30px;
+                padding: 25px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .intro {
+                padding: 30px 20px;
+            }
+            
+            .conclusion {
+                padding: 30px 20px;
+                margin: 30px 15px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="stars"></div>
+            <h1>Droit de l'Union européenne</h1>
+            <p class="subtitle">Un laboratoire juridique unique au monde</p>
+        </header>
+        
+        <div class="intro">
+            <p>Imaginez un espace où 27 nations souveraines décident de créer ensemble un système juridique commun qui s'applique directement à plus de 450 millions de citoyens. C'est le défi extraordinaire relevé par l'Union européenne, une construction politique et juridique sans équivalent dans l'histoire.</p>
+            <p>Née des cendres de la Seconde Guerre mondiale, l'UE a transformé un continent déchiré par les conflits en un espace de paix, de prospérité et de droits partagés. Après l'échec de la Société des Nations (SDN), l'Europe a choisi une voie originale : <span class="highlight">l'intégration par le droit</span>.</p>
+            <p>Ce voyage à travers le droit européen vous révélera comment fonctionne cette mécanique juridique unique, quels droits elle vous offre, et pourquoi elle fascine autant les juristes du monde entier.</p>
+        </div>
+        
+        <div class="section">
+            <h2>I. L'Histoire d'une Idée Révolutionnaire</h2>
+            <p>La construction européenne est une réponse aux horreurs des deux guerres mondiales. Face à l'échec de la SDN, les pères fondateurs ont imaginé une méthode innovante : <span class="highlight">l'intégration sectorielle par le droit</span>.</p>
+            
+            <div class="timeline-container">
+                <div class="timeline-card">
+                    <h4><i class="fas fa-dove"></i> Années 1950 : Les premiers pas</h4>
+                    <ul>
+                        <li><strong>1951</strong> : Traité de Paris créant la CECA</li>
+                        <li><strong>1957</strong> : Traités de Rome établissant la CEE et Euratom</li>
+                        <li>6 membres fondateurs : France, Allemagne, Italie, Belgique, Pays-Bas, Luxembourg</li>
+                    </ul>
+                </div>
+                
+                <div class="timeline-card">
+                    <h4><i class="fas fa-expand-arrows-alt"></i> Années 1970-1990 : L'élargissement</h4>
+                    <ul>
+                        <li><strong>1973</strong> : Royaume-Uni, Irlande, Danemark</li>
+                        <li><strong>1981</strong> : Grèce</li>
+                        <li><strong>1986</strong> : Espagne, Portugal</li>
+                        <li><strong>1995</strong> : Autriche, Finlande, Suède</li>
+                    </ul>
+                </div>
+                
+                <div class="timeline-card">
+                    <h4><i class="fas fa-euro-sign"></i> Depuis 2000 : Vers l'Union actuelle</h4>
+                    <ul>
+                        <li><strong>2002</strong> : Mise en circulation de l'euro</li>
+                        <li><strong>2004</strong> : Le "Big Bang" (10 nouveaux membres)</li>
+                        <li><strong>2007</strong> : Traité de Lisbonne</li>
+                        <li><strong>2013</strong> : Croatie (dernier élargissement)</li>
+                        <li><strong>2020</strong> : Brexit</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="quote">
+                <p>"L'Europe ne se fera pas d'un coup, ni dans une construction d'ensemble : elle se fera par des réalisations concrètes créant d'abord une solidarité de fait."</p>
+                <p class="quote-author">Robert Schuman, Déclaration du 9 mai 1950</p>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>II. Le Mode d'Emploi : Les Institutions Clés</h2>
+            <p>L'UE fonctionne grâce à un système institutionnel complexe où chaque organe joue un rôle précis. Voici les 7 institutions principales :</p>
+            
+            <div class="institutions-grid">
+                <div class="institution-card">
+                    <h4><i class="fas fa-gavel"></i> Parlement européen</h4>
+                    <p>Représente les citoyens européens. Élu au suffrage universel direct tous les 5 ans. Partage le pouvoir législatif et budgétaire avec le Conseil.</p>
+                </div>
+                
+                <div class="institution-card">
+                    <h4><i class="fas fa-users"></i> Conseil européen</h4>
+                    <p>Réunit les chefs d'État et de gouvernement. Définit les orientations politiques générales. Président : Charles Michel.</p>
+                </div>
+                
+                <div class="institution-card">
+                    <h4><i class="fas fa-building"></i> Conseil de l'UE</h4>
+                    <p>Représente les gouvernements des États membres. Adopte la législation avec le Parlement. Composition variable selon les sujets.</p>
+                </div>
+                
+                <div class="institution-card">
+                    <h4><i class="fas fa-balance-scale"></i> Commission européenne</h4>
+                    <p>"Gouvernement" de l'UE. Gardienne des traités. Initiative législative exclusive. 27 commissaires (un par État). Présidente : Ursula von der Leyen.</p>
+                </div>
+                
+                <div class="institution-card">
+                    <h4><i class="fas fa-scale-balanced"></i> Cour de justice</h4>
+                    <p>Garantit le respect du droit européen. Interprète le droit de l'UE. Comprend la CJUE et le Tribunal. Siège à Luxembourg.</p>
+                </div>
+                
+                <div class="institution-card">
+                    <h4><i class="fas fa-coins"></i> Banque centrale européenne</h4>
+                    <p>Gère l'euro et la politique monétaire. Veille à la stabilité des prix. Dirigée par Christine Lagarde.</p>
+                </div>
+                
+                <div class="institution-card">
+                    <h4><i class="fas fa-chart-pie"></i> Cour des comptes</h4>
+                    <p>Contrôle la gestion financière de l'UE. Vérifie la légalité et la régularité des recettes et dépenses.</p>
+                </div>
+            </div>
+            
+            <h3>Comment la législation européenne est-elle adoptée ?</h3>
+            <ol>
+                <li><strong>Proposition</strong> : Initiative exclusive de la Commission</li>
+                <li><strong>Examen</strong> : Parlement et Conseil examinent et amendent</li>
+                <li><strong>Vote</strong> : Procédure législative ordinaire (codécision)</li>
+                <li><strong>Adoption</strong> : Texte adopté par les deux institutions</li>
+                <li><strong>Publication</strong> : Au Journal officiel de l'UE</li>
+            </ol>
+        </div>
+        
+        <div class="section">
+            <h2>III. La Citoyenneté Européenne : Vos Droits Concrets</h2>
+            <p>Instituée par le traité de Maastricht (1992), la citoyenneté européenne complète la citoyenneté nationale sans la remplacer. Elle offre des droits tangibles à tout ressortissant d'un État membre :</p>
+            
+            <div class="citizenship">
+                <h3><i class="fas fa-passport"></i> Les 5 piliers de la citoyenneté européenne</h3>
+                
+                <div class="principes-container">
+                    <div class="principe-card">
+                        <h4><i class="fas fa-people-arrows"></i> Libre circulation</h4>
+                        <p>Droit de circuler, séjourner, travailler et étudier dans tous les États membres. Permet aussi de s'installer dans un autre pays de l'UE.</p>
+                    </div>
+                    
+                    <div class="principe-card">
+                        <h4><i class="fas fa-vote-yea"></i> Droit de vote</h4>
+                        <p>Droit de voter et d'être élu aux élections municipales et européennes dans votre pays de résidence.</p>
+                    </div>
+                    
+                    <div class="principe-card">
+                        <h4><i class="fas fa-shield-alt"></i> Protection diplomatique</h4>
+                        <p>Droit à la protection consulaire des ambassades de tout État membre en dehors de l'UE si votre pays n'est pas représenté.</p>
+                    </div>
+                    
+                    <div class="principe-card">
+                        <h4><i class="fas fa-envelope-open-text"></i> Droit de pétition</h4>
+                        <p>Droit d'adresser des pétitions au Parlement européen et de saisir le Médiateur européen.</p>
+                    </div>
+                    
+                    <div class="principe-card">
+                        <h4><i class="fas fa-file-contract"></i> Droit d'initiative citoyenne</h4>
+                        <p>Droit de proposer de nouvelles lois si vous réunissez 1 million de signatures dans au moins 7 États membres.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>Les droits des ressortissants non-européens</h3>
+            <p>Les personnes non ressortissantes de l'UE bénéficient aussi de protections importantes :</p>
+            <ul>
+                <li><strong>Droit d'asile</strong> : Protection selon la Convention de Genève</li>
+                <li><strong>Regroupement familial</strong> : Pour les résidents de longue durée</li>
+                <li><strong>Protection contre l'expulsion</strong> : Principe de non-refoulement</li>
+                <li><strong>Accès à la justice</strong> : Droit à un procès équitable</li>
+                <li><strong>Directive "carte bleue"</strong> : Pour les travailleurs hautement qualifiés</li>
+            </ul>
+        </div>
+        
+        <div class="section">
+            <h2>IV. L'Impact sur le Droit International Privé</h2>
+            
+            <div class="dip-container">
+                <h3>Qu'est-ce que le Droit International Privé (DIP) ?</h3>
+                <p>Le DIP règle les conflits de lois dans les relations internationales privées. Lorsqu'un litige implique plusieurs pays, le DIP détermine quelle loi appliquer et quelle juridiction est compétente.</p>
+                
+                <h3>La révolution des règlements européens</h3>
+                <p>L'UE a unifié de nombreuses règles de DIP pour faciliter la vie des citoyens et des entreprises :</p>
+                
+                <div class="comparison">
+                    <div class="comparison-box">
+                        <h4><i class="fas fa-balance-scale"></i> Règlement Bruxelles I bis</h4>
+                        <ul>
+                            <li>Détermine quel tribunal est compétent</li>
+                            <li>Facilite la reconnaissance des jugements</li>
+                            <li>Exemple : Litige commercial entre une entreprise française et allemande</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="comparison-box">
+                        <h4><i class="fas fa-book"></i> Règlement Rome I</h4>
+                        <ul>
+                            <li>Détermine quelle loi s'applique aux contrats</li>
+                            <li>Principe : Liberté de choix des parties</li>
+                            <li>Exemple : Contrat de mariage franco-belge</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="comparison-box">
+                        <h4><i class="fas fa-child"></i> Règlement Rome III</h4>
+                        <ul>
+                            <li>Harmonise les règles sur le divorce</li>
+                            <li>Permet aux couples de choisir la loi applicable</li>
+                            <li>Exemple : Divorce d'un couple franco-italien</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="quote">
+                    <p>"Grâce aux règlements européens, je peux intenter un procès en France contre mon fournisseur espagnol et être sûr que le jugement sera reconnu partout en Europe."</p>
+                    <p class="quote-author">Pierre, entrepreneur français</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>V. Les Sources du Droit Européen</h2>
+            
+            <h3>Le droit primaire : La Constitution de l'UE</h3>
+            <ul>
+                <li><strong>Les traités</strong> : TFUE, TUE, Charte des droits fondamentaux</li>
+                <li><strong>Principes généraux du droit</strong> : Proportionnalité, sécurité juridique, droits fondamentaux</li>
+                <li><strong>Jurisprudence de la CJUE</strong> : Interprétation uniforme du droit de l'UE</li>
+            </ul>
+            
+            <h3>Le droit dérivé : Les instruments législatifs</h3>
+            
+            <div class="comparison">
+                <div class="comparison-box">
+                    <h4><i class="fas fa-file-contract"></i> Règlement</h4>
+                    <ul>
+                        <li>Portée générale</li>
+                        <li>Obligatoire dans tous ses éléments</li>
+                        <li>Directement applicable</li>
+                        <li>Ex: Règlement général sur la protection des données</li>
+                    </ul>
+                </div>
+                
+                <div class="comparison-box">
+                    <h4><i class="fas fa-tasks"></i> Directive</h4>
+                    <ul>
+                        <li>Lien entre l'UE et les États membres</li>
+                        <li>Fixent des objectifs à atteindre</li>
+                        <li>Transposition nécessaire en droit national</li>
+                        <li>Ex: Directive sur les droits des consommateurs</li>
+                    </ul>
+                </div>
+                
+                <div class="comparison-box">
+                    <h4><i class="fas fa-handshake"></i> Décision</h4>
+                    <ul>
+                        <li>Obligatoire pour ses destinataires</li>
+                        <li>Portée individuelle</li>
+                        <li>Ex: Décision contre une entreprise pour concurrence</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>VI. L'UE dans le Monde : Une Entité Sui Generis</h2>
+            
+            <h3>Ni État fédéral, ni organisation internationale classique</h3>
+            <p>L'UE défie les catégorisations traditionnelles :</p>
+            <ul>
+                <li><strong>Supranationalité</strong> : Le droit européen prime sur le droit national</li>
+                <li><strong>Compétences partagées</strong> : L'UE agit seulement là où les États lui ont donné compétence</li>
+                <li><strong>Souveraineté partagée</strong> : Les États restent souverains mais exercent certaines compétences en commun</li>
+            </ul>
+            
+            <div class="quote">
+                <p>"L'Union européenne a établi un nouvel ordre juridique de droit international pour l'avantage duquel les États ont limité, bien que dans des domaines restreints, leurs droits souverains."</p>
+                <p class="quote-author">Cour de justice de l'UE, arrêt Van Gend en Loos (1963)</p>
+            </div>
+            
+            <h3>Comparaison avec d'autres organisations internationales</h3>
+            <table style="width:100%; border-collapse: collapse; margin: 25px 0;">
+                <thead>
+                    <tr style="background-color: var(--eu-blue); color: white;">
+                        <th style="padding: 12px; text-align: left;">Critère</th>
+                        <th style="padding: 12px; text-align: left;">UE</th>
+                        <th style="padding: 12px; text-align: left;">ONU</th>
+                        <th style="padding: 12px; text-align: left;">OTAN</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom: 1px solid var(--border);">
+                        <td style="padding: 12px;">Nature juridique</td>
+                        <td style="padding: 12px;">Sui generis</td>
+                        <td style="padding: 12px;">OI classique</td>
+                        <td style="padding: 12px;">Alliance militaire</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid var(--border);">
+                        <td style="padding: 12px;">Effet direct</td>
+                        <td style="padding: 12px;">Oui</td>
+                        <td style="padding: 12px;">Non</td>
+                        <td style="padding: 12px;">Non</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid var(--border);">
+                        <td style="padding: 12px;">Primauté</td>
+                        <td style="padding: 12px;">Oui</td>
+                        <td style="padding: 12px;">Non</td>
+                        <td style="padding: 12px;">Non</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px;">Pouvoir législatif</td>
+                        <td style="padding: 12px;">Étendu</td>
+                        <td style="padding: 12px;">Très limité</td>
+                        <td style="padding: 12px;">Aucun</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="conclusion">
+            <h2>Conclusion : L'Europe, Laboratoire du Droit Mondial ?</h2>
+            
+            <p>L'Union européenne représente une expérience juridique unique qui fascine et inspire le monde entier :</p>
+            
+            <ul>
+                <li><strong>Un système hybride</strong> qui transcende les catégories traditionnelles du droit international</li>
+                <li><strong>Une protection avancée des droits fondamentaux</strong> grâce à la Charte des droits fondamentaux</li>
+                <li><strong>Un modèle d'intégration régionale</strong> qui inspire d'autres régions du monde</li>
+                <li><strong>Un laboratoire du droit mondial</strong> sur des enjeux comme la protection des données, l'environnement ou la régulation numérique</li>
+            </ul>
+            
+            <p>Les défis à venir sont immenses : approfondissement de l'Union économique et monétaire, politique migratoire commune, transition écologique, régulation du numérique, relations avec les grandes puissances. Dans chaque cas, <span class="highlight">le droit sera l'instrument privilégié</span> pour concilier diversité nationale et objectifs communs.</p>
+            
+            <p>Dans un monde en quête de gouvernance mondiale, l'expérience européenne démontre que la construction d'un espace juridique commun est possible. Comme l'affirmait Jacques Delors, elle reste "une utopie indispensable" pour penser la régulation des enjeux globaux au XXIe siècle.</p>
+            
+            <div class="resources">
+                <h3>Pour Approfondir</h3>
+                <ul>
+                    <li>Traits sur le fonctionnement de l'UE (TFUE) et sur l'Union européenne (TUE)</li>
+                    <li>Charte des droits fondamentaux de l'Union européenne</li>
+                    <li>Site EUR-Lex : accès à toute la législation européenne</li>
+                    <li>Cour de justice de l'Union européenne : jurisprudence</li>
+                    <li>Manuel : "Droit institutionnel de l'Union européenne" (D. Simon)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Article pédagogique sur le droit de l'Union européenne - © 2023</p>
+            <p>Source : Fondé sur les traités européens, la jurisprudence de la CJUE et la doctrine juridique</p>
+        </footer>
+    </div>
+</body>
+</html>

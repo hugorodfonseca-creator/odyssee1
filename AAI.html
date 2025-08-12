@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyse - Ace Attorney Investigations | L'Odyssée Juridique</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Open+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* * PALETTE DE COULEURS - ACE ATTORNEY INVESTIGATIONS
+         * Inspirée par Miles Edgeworth (Benjamin Hunter) :
+         * - Bordeaux Procureur : Son costume iconique, symbole de son statut.
+         * - Argent Logique : La rationalité froide, la précision de sa pensée.
+         * - Or Vérité : L'éclat de la vérité, son objectif ultime.
+         * - Gris Scène de Crime : L'ambiance des enquêtes sur le terrain.
+         * - Fond Nuit : Un fond plus sombre, plus introspectif.
+         * - Blanc Cravate : La touche d'élégance de sa tenue.
+        */
+        :root {
+            --bordeaux-procureur: #8a0303;
+            --argent-logique: #adb5bd;
+            --or-verite: #e5c100;
+            --gris-scene-de-crime: #495057;
+            --fond-nuit: #1b1b1b;
+            --fond-bureau: #212529;
+            --texte-clair: #ecf0f1;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--fond-nuit);
+            color: var(--texte-clair);
+            line-height: 1.8;
+            /* Motif en fond évoquant un échiquier ou un plan logique */
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><g fill="%23212529" fill-opacity="0.4"><path d="M0 0h40v40H0zM40 40h40v40H40z"/></g></svg>');
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+        }
+        
+        .banner {
+            width: 100%;
+            height: 300px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            background: linear-gradient(45deg, var(--bordeaux-procureur), var(--fond-nuit));
+            border-bottom: 4px solid var(--or-verite);
+        }
+        
+        .banner:before {
+            content: "EUREKA!"; /* L'équivalent de "Objection" pour Edgeworth */
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(5deg);
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            font-size: 8rem;
+            color: rgba(255, 255, 255, 0.05);
+            letter-spacing: 5px;
+        }
+        
+        .banner-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 20px;
+            max-width: 80%;
+            border: 1px solid var(--or-verite);
+            background: rgba(27, 27, 27, 0.8);
+            box-shadow: 0 0 30px rgba(0,0,0,0.7);
+        }
+        
+        .banner-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--texte-clair);
+            margin: 0 0 10px 0;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        .banner-subtitle {
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1.2rem;
+            color: var(--or-verite);
+            max-width: 600px;
+            margin: 0 auto;
+            font-style: italic;
+        }
+        
+        .article-meta {
+            display: flex;
+            justify-content: flex-end;
+            margin: 20px 0 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--gris-scene-de-crime);
+            color: var(--argent-logique);
+            font-size: 0.9rem;
+        }
+        
+        .article-content {
+            background: var(--fond-bureau);
+            padding: 50px;
+            border-radius: 4px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.4);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--bordeaux-procureur);
+        }
+        
+        .article-content:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--or-verite), var(--argent-logique));
+        }
+        
+        .section {
+            margin-bottom: 60px;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: var(--or-verite);
+            margin-top: 0;
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: var(--bordeaux-procureur);
+        }
+        
+        .section-icon {
+            position: absolute;
+            top: -10px;
+            right: 0;
+            font-size: 3rem;
+            color: rgba(138, 3, 3, 0.2);
+            opacity: 0.7;
+            z-index: 0;
+        }
+        
+        .quote {
+            padding: 30px;
+            background: rgba(73, 80, 87, 0.2);
+            border-left: 4px solid var(--bordeaux-procureur);
+            margin: 30px 0;
+            font-style: italic;
+            position: relative;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: var(--texte-clair);
+        }
+        
+        .quote:before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 4rem;
+            font-family: serif;
+            color: var(--bordeaux-procureur);
+            opacity: 0.3;
+            line-height: 1;
+        }
+        
+        .quote-author {
+            display: block;
+            text-align: right;
+            font-size: 1rem;
+            margin-top: 15px;
+            font-style: normal;
+            color: var(--or-verite);
+            font-family: 'Open Sans', sans-serif;
+        }
+        
+        .conclusion {
+            background: linear-gradient(to right, rgba(138, 3, 3, 0.1), rgba(229, 193, 0, 0.1));
+            padding: 40px;
+            border-radius: 4px;
+            margin: 60px 0 30px;
+            border-left: 4px solid var(--or-verite);
+            position: relative;
+        }
+        
+        .conclusion:before {
+            content: '♔'; /* Symbole de roi aux échecs */
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 2rem;
+            color: var(--or-verite);
+        }
+        
+        .conclusion-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            margin-top: 0;
+            color: var(--or-verite);
+        }
+        
+        .highlight {
+            color: var(--or-verite);
+            font-weight: 500;
+        }
+        
+        ul {
+            padding-left: 20px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+            position: relative;
+        }
+        
+        li:before {
+            content: '>';
+            color: var(--bordeaux-procureur);
+            position: absolute;
+            left: -20px;
+            font-size: 1em;
+            top: 2px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .banner { height: 250px; }
+            .banner-title { font-size: 2.2rem; }
+            .article-content { padding: 30px 20px; }
+            .section-title { font-size: 1.8rem; }
+            .quote { padding: 20px; font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="banner">
+        <div class="banner-content">
+            <h1 class="banner-title">Ace Attorney Investigations</h1>
+            <p class="banner-subtitle">La logique comme seule arme</p>
+        </div>
+    </div>
+    
+    <div class="article-meta">
+        <div><i class="fas fa-calendar-alt"></i> 12 août 2025</div>
+    </div>
+    
+    <div class="article-content">
+        <div class="section">
+            <h2 class="section-title">La scène de crime comme échiquier</h2>
+            <i class="fas fa-chess-king section-icon"></i>
+            <p>La série dérivée <span class="highlight">Ace Attorney Investigations</span> opère un changement de perspective fondamental. Nous quittons le prétoire, terrain de jeu de Phoenix Wright, pour descendre sur le terrain. Nous n'incarnons plus un avocat, mais le procureur d'élite Miles Edgeworth (Benjamin Hunter). Le but n'est plus la défense d'un client, mais une quête plus abstraite et personnelle : la <span class="highlight">recherche de la vérité factuelle</span>, peu importe où elle mène.</p>
+            <p>Le jeu délaisse la confrontation directe de l'audience pour la solitude de l'enquête. La scène de crime devient un échiquier où chaque indice est une pièce, et le joueur, à travers Edgeworth, doit anticiper les coups du coupable et déconstruire sa stratégie par la pure déduction.</p>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">La logique, mécanique de jeu</h2>
+            <i class="fas fa-sitemap section-icon"></i>
+            <p>Le génie d'*Investigations* est de matérialiser le processus mental de la déduction en une mécanique de jeu. La progression ne se fait plus en présentant des preuves à un témoin, mais en interne, dans l'esprit du procureur. Le joueur doit :</p>
+            <ul>
+                <li><span class="highlight">Examiner</span> la scène de crime avec une liberté de mouvement inédite, à la troisième personne.</li>
+                <li><span class="highlight">Activer le mode "Logique"</span> : une interface où le joueur doit connecter des fragments d'information pour former une nouvelle déduction cohérente.</li>
+                <li><span class="highlight">Engager des "Réfutations"</span> (Rebuttals) : des joutes verbales rapides où il faut trouver la contradiction dans l'argumentaire adverse et frapper avec la bonne preuve.</li>
+            </ul>
+            <p>Cette approche ludique met en exergue la beauté de la méthode socratique et du raisonnement déductif. Le jeu n'est plus une quête de la "bonne preuve" à brandir, mais une construction patiente et méthodique d'un argumentaire infaillible. C'est un jeu sur la <span class="highlight">pensée elle-même</span>.</p>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Une symphonie pour la déduction</h2>
+            <i class="fas fa-brain section-icon"></i>
+            <p>La bande-son, toujours aussi cruciale, change de ton. Elle est moins explosive, plus orchestrale et sophistiquée, à l'image de son protagoniste. Elle souligne non pas le drame, mais l'intensité de la réflexion :</p>
+            <ul>
+                <li><strong>"Miles Edgeworth ~ Great Revival"</strong> : Le thème du retour, majestueux et confiant. Il symbolise un personnage qui a trouvé sa voie : non plus la condamnation à tout prix, mais la vérité absolue.</li>
+                <li><strong>"Logic"</strong> : Un thème calme et concentré, qui accompagne les moments où le joueur assemble les pièces du puzzle dans son esprit.</li>
+                <li><strong>"Pursuit ~ Lying Coldly"</strong> : Le point culminant. Moins une "explosion" que dans les opus principaux, c'est une montée en puissance implacable et froide. Le son de la logique qui piège l'adversaire, le "Checkmate" sonore.</li>
+            </ul>
+            <div class="quote">
+                Ce n'est pas à moi de juger si mes clients sont innocents ou coupables. C'est le travail des tribunaux... Mais la vérité, elle, est mon domaine.
+                <span class="quote-author">Miles Edgeworth (para.)</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">La loi et la vérité</h2>
+            <i class="fas fa-balance-scale-left section-icon"></i>
+            <p>En nous plaçant du côté du parquet, *Investigations* explore des thématiques plus complexes. Le jeu questionne la finalité même de la loi. Là où Phoenix Wright se bat pour une personne, Edgeworth se bat pour un <span class="highlight">principe</span>. Il affronte non seulement des criminels, mais aussi la corruption au sein même du système judiciaire, des organisations internationales et des services de police.</p>
+            <p>La limite de l'expérience reste sa linéarité, mais son apport est immense. Elle nous montre que la loi n'est pas monolithique. Elle révèle la tension entre la <span class="highlight">vérité judiciaire</span> (ce qui peut être prouvé en cour) et la <span class="highlight">vérité factuelle</span> (ce qui s'est réellement passé). Edgeworth choisit la seconde, même si cela le met en porte-à-faux avec son propre camp.</p>
+        </div>
+        
+        <div class="conclusion">
+            <h3 class="conclusion-title">Conclusion : Le jeu comme quête d'intégrité</h3>
+            <p>Si *Ace Attorney* est une catharsis par la défense de l'innocence, *Investigations* est une catharsis par la <span class="highlight">restauration de l'ordre</span>. L'expérience est profondément satisfaisante car elle nous place dans la peau de celui qui nettoie le système de l'intérieur. C'est une quête d'intégrité, à la fois personnelle (le cheminement d'Edgeworth) et systémique (la justice elle-même).</p>
+            <p>Le jeu est une ode à la raison. Dans un monde de faux-semblants, il affirme que la logique, maniée avec rigueur et honnêteté, est l'outil le plus puissant pour atteindre la vérité. En incarnant Edgeworth, le joueur ne sauve pas seulement des vies ; il réaffirme la suprématie de la vérité sur le mensonge, et de l'intégrité sur la corruption. Une leçon de philosophie stoïcienne déguisée en jeu vidéo.</p>
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2025 L'Odyssée Juridique - Tous droits réservés | Une exploration des architectures du droit</p>
+    </footer>
+</div>
+</html>
+</body>

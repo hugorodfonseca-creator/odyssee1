@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carte du Droit</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            background-color: #f9f9f9;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        
+        .tree-container {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            min-height: 500px;
+        }
+        
+        .branches-row {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+        }
+        
+        .top-row {
+            margin-bottom: 50px;
+        }
+        
+        .bottom-row {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 120px;
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            z-index: 0;
+        }
+        
+        .branch {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 30%;
+            position: relative;
+        }
+        
+        .bottom-branch {
+            width: 22%;
+            margin-top: 30px;
+        }
+        
+        .branch-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            background: #000;
+            padding: 15px 25px;
+            border-radius: 8px;
+            color: #fff;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 2;
+            position: relative;
+            width: max-content;
+            max-width: 100%;
+        }
+        
+        .branch-title:hover {
+            background: #333;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        
+        .sub-branches {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            position: absolute;
+            top: 70px;
+            width: 100%;
+            z-index: 1;
+        }
+        
+        .sub-branch {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 500;
+            background: #fffde7;
+            color: #000;
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin: 8px 0;
+            width: 80%;
+            text-align: center;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            cursor: pointer;
+        }
+
+        .sub-branch.link {
+            background: #fff3b0;
+        }
+        
+        .sub-branch:hover {
+            background: #ffe680;
+            transform: scale(1.02);
+        }
+        
+        .pushed-down {
+            transform: translateY(250px);
+        }
+        
+        .active-branch .branch-title {
+            background: #333;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+        
+        .bottom-branch .sub-branches {
+            top: 90px;
+        }
+    </style>
+</head>
+<body>
+    <div class="tree-container">
+        <!-- Ligne du haut -->
+        <div class="branches-row top-row">
+            <div class="branch">
+                <div class="branch-title">Droit Public</div>
+                <div class="sub-branches">
+                    <div onclick="window.location.href='Introduction au droit public.html'" class="sub-branch link">Introduction au droit public</div>
+                    <div onclick="window.location.href='Droit constitutionnel.html'" class="sub-branch link">Droit Constitutionnel</div>
+                    <div onclick="window.location.href='Droit administratif.html'" class="sub-branch link">Droit administratif</div>
+                    <div onclick="window.location.href='Droit Fiscal.html'" class="sub-branch link">Droit Fiscal</div>
+                    <div onclick="window.location.href='Le droit international public.html'" class="sub-branch link">Droit international public</div>
+                </div>
+            </div>
+            
+            <div class="branch">
+                <div class="branch-title">Droit Privé</div>
+                <div class="sub-branches">
+                    <div onclick="window.location.href='Introduction au droit privé.html'" class="sub-branch link">Introduction au droit privé</div>
+                    <div onclick="window.location.href='Droit Civil.html'" class="sub-branch link">Droit Civil</div>
+                    <div onclick="window.location.href='DroitPenal.html'" class="sub-branch link">Droit Pénal</div>
+                      <div onclick="window.location.href='DroitComm.html'" class="sub-branch link">Droit Commercial</div>
+                    <div onclick="window.location.href='Droit du Travail.html'" class="sub-branch link">Droit du Travail</div>
+                </div>
+            </div>
+            
+            <div class="branch">
+                <div class="branch-title">Droit International</div>
+                <div class="sub-branches">
+                    <div onclick="window.location.href='Le droit international public.html'" class="sub-branch link">Droit international public</div>
+                    <div onclick="window.location.href='DroitUE.html'" class="sub-branch link">Droit Européen (UE)</div>
+                    <div class="sub-branch">Droit Humanitaire</div>
+                    <div onclick="window.location.href='DIPub.html'" class="sub-branch link">Droit des traités internationaux</div>
+                    <div onclick="window.location.href='DroitMer.html'" class="sub-branch link">Droit de la Mer</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Ligne du bas -->
+        <div class="branches-row bottom-row" id="bottom-row">
+            <div class="branch bottom-branch">
+                <div class="branch-title">Histoire du Droit</div>
+                <div class="sub-branches">
+                    <div onclick="window.location.href='Introduction historique au droit.html'" class="sub-branch link">Introduction historique au droit</div>
+                    <div onclick="window.location.href='DroitRomain.html'" class="sub-branch link">Droit Romain</div>
+                    <div onclick="window.location.href='DroitMoyen.html'" class="sub-branch link">Droit Médiéval</div>
+                    <div class="sub-branch">Ancien Droit Français</div>
+                    <div class="sub-branch">Évolution des Codes</div>
+                </div>
+            </div>
+            
+            <div class="branch bottom-branch">
+                <div class="branch-title">Théorie du Droit</div>
+                <div class="sub-branches">
+                    <div onclick="window.location.href='Philosophie du Droit.html'" class="sub-branch link">Philosophie du Droit</div>
+                    <div onclick="window.location.href='SocioDroit.html'" class="sub-branch link">Sociologie du droit</div>
+                    <div onclick="window.location.href='Théorie des normes.html'" class="sub-branch link">Théorie des Normes</div>
+                    <div class="sub-branch">Éthique et Droit</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Nouveau système avec compteur de branches ouvertes
+        let openBranchesCount = 0;
+        const bottomRow = document.getElementById('bottom-row');
+        const PUSH_DISTANCE = 250;
+
+        // Gestion des blocs du haut
+        document.querySelectorAll('.top-row .branch-title').forEach(title => {
+            title.addEventListener('click', (e) => {
+                const branch = title.parentElement;
+                const subBranches = title.nextElementSibling;
+                const wasOpen = subBranches.style.display === 'flex';
+                
+                if (wasOpen) {
+                    // Fermer la branche
+                    subBranches.style.display = 'none';
+                    branch.classList.remove('active-branch');
+                    openBranchesCount--;
+                    
+                    // Replier seulement si plus aucune branche ouverte
+                    if (openBranchesCount === 0) {
+                        bottomRow.classList.remove('pushed-down');
+                    }
+                } else {
+                    // Ouvrir la branche
+                    subBranches.style.display = 'flex';
+                    branch.classList.add('active-branch');
+                    openBranchesCount++;
+                    
+                    // Descendre les blocs du bas si c'est la première branche ouverte
+                    if (openBranchesCount === 1) {
+                        bottomRow.classList.add('pushed-down');
+                    }
+                }
+                
+                e.stopPropagation();
+            });
+        });
+
+        // Gestion des blocs du bas
+        document.querySelectorAll('.bottom-row .branch-title').forEach(title => {
+            title.addEventListener('click', (e) => {
+                const branch = title.parentElement;
+                const subBranches = title.nextElementSibling;
+                subBranches.style.display = subBranches.style.display === 'none' || subBranches.style.display === '' ? 'flex' : 'none';
+                e.stopPropagation();
+            });
+        });
+
+        // Fermer les blocs du haut en cliquant ailleurs
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.top-row .branch') && openBranchesCount > 0) {
+                document.querySelectorAll('.top-row .sub-branches').forEach(el => {
+                    el.style.display = 'none';
+                });
+                document.querySelectorAll('.top-row .branch').forEach(el => {
+                    el.classList.remove('active-branch');
+                });
+                openBranchesCount = 0;
+                bottomRow.classList.remove('pushed-down');
+            }
+        });
+
+        // Gestion des clics sur les liens
+        document.querySelectorAll('.sub-branch.link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                window.location.href = this.getAttribute('onclick').match(/'(.*?)'/)[1];
+            });
+        });
+    </script>
+</body>
+</html>

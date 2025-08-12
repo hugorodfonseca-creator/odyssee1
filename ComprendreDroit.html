@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprendre la dimension juridique d'une situation | L'Odyssée Juridique</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Open+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --noir: #121212;
+            --beige: #e0d9cc;
+            --bleu: #2d4a63;
+            --ocre: #b06c32;
+            --rouge: #8c221d;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--beige);
+            color: var(--noir);
+            line-height: 1.8;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none" stroke="%23b06c32" stroke-width="0.5" stroke-dasharray="5,5"/></svg>');
+            background-size: 100px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px 60px;
+        }
+        
+        .banner {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            margin-bottom: 40px;
+            border-bottom: 4px solid var(--ocre);
+            background: linear-gradient(135deg, var(--bleu) 0%, var(--noir) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .banner-content {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            max-width: 800px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: var(--noir);
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .title-icon {
+            font-size: 2.5rem;
+            color: var(--ocre);
+        }
+        
+        .magnify-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--bleu);
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--beige);
+            font-size: 1.8rem;
+        }
+        
+        .intro {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .intro:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--bleu), var(--ocre));
+        }
+        
+        .intro p {
+            font-size: 1.15rem;
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .section {
+            margin-bottom: 60px;
+            position: relative;
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--ocre);
+        }
+        
+        .section-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--bleu);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--beige);
+            font-size: 1.5rem;
+        }
+        
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: var(--noir);
+            margin: 0;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .content-card {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+        
+        .card-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            color: var(--bleu);
+            margin-top: 0;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .card-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--ocre);
+        }
+        
+        .example-box {
+            background: rgba(45, 74, 99, 0.05);
+            border-left: 4px solid var(--ocre);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .example-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            color: var(--ocre);
+            margin-top: 0;
+        }
+        
+        .flow-chart {
+            display: flex;
+            justify-content: center;
+            margin: 40px 0;
+            position: relative;
+        }
+        
+        .flow-step {
+            background: white;
+            border: 2px solid var(--ocre);
+            border-radius: 8px;
+            padding: 20px;
+            width: 180px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .flow-step:not(:last-child):after {
+            content: '→';
+            position: absolute;
+            right: -30px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: var(--ocre);
+        }
+        
+        .step-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            margin: 0 0 10px 0;
+            color: var(--bleu);
+        }
+        
+        .exercise-button {
+            display: inline-flex;
+            align-items: center;
+            padding: 15px 35px;
+            border-radius: 4px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            background: var(--noir);
+            color: white;
+            font-size: 1.1rem;
+            margin: 40px auto;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+        
+        .exercise-button:hover {
+            background: var(--bleu);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        
+        .exercise-button i {
+            margin-left: 10px;
+            transition: transform 0.3s ease;
+        }
+        
+        .exercise-button:hover i {
+            transform: translateX(5px);
+        }
+        
+        .button-container {
+            text-align: center;
+            margin: 60px 0;
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, rgba(176, 108, 50, 0.2) 0%, rgba(176, 108, 50, 0) 100%);
+            padding: 3px 6px;
+            border-radius: 3px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 100px;
+            padding: 30px;
+            color: #777;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 900px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .flow-chart {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .flow-step {
+                margin-bottom: 30px;
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .flow-step:not(:last-child):after {
+                content: '↓';
+                right: 50%;
+                top: auto;
+                bottom: -25px;
+                left: auto;
+                transform: translateX(50%);
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="banner">
+        <div class="banner-content">
+            <h1 style="color: white; margin-bottom: 10px;">Comprendre la dimension juridique d'une situation</h1>
+            <p style="font-size: 1.2rem; max-width: 700px; margin: 0 auto;">Développez votre regard juridique pour identifier les questions de droit dans des situations concrètes</p>
+        </div>
+    </div>
+    
+    <div class="intro">
+        <p>La compréhension de la dimension juridique d'une situation est une compétence fondamentale pour tout juriste. Il s'agit de la capacité à <span class="highlight">identifier les enjeux juridiques</span> dans une situation factuelle, à <span class="highlight">reconnaître les sources applicables</span> et à <span class="highlight">qualifier juridiquement</span> les éléments pertinents.</p>
+        
+        <p>Cette démarche transforme une situation concrète en un problème juridique structuré, ouvrant la voie à l'application précise du droit. L'objectif de cette page est de vous guider dans ce processus d'analyse essentiel.</p>
+    </div>
+    
+    <div class="section">
+        <div class="section-header">
+            <div class="section-icon"><i class="fas fa-fountain"></i></div>
+            <h2 class="section-title">Les sources du droit : fondements indispensables</h2>
+        </div>
+        
+        <div class="content-grid">
+            <div class="content-card">
+                <h3 class="card-title">La notion de source de droit</h3>
+                <p>Le droit n'existe pas en soi : il émane toujours de <strong>sources identifiées</strong> et reconnues par le système juridique. Une règle de droit n'a de valeur que si elle trouve son origine dans une source légitime.</p>
+                
+                <div class="example-box">
+                    <h4 class="example-title">Exemple :</h4>
+                    <p>L'obligation de réparer un dommage causé à autrui trouve sa source dans l'article 1240 du Code civil, tandis que l'interdiction du meurtre est énoncée à l'article 221-1 du Code pénal.</p>
+                </div>
+            </div>
+            
+            <div class="content-card">
+                <h3 class="card-title">Les différentes catégories de sources</h3>
+                <ul>
+                    <li><strong>Sources écrites</strong> : Constitution, lois, règlements, traités internationaux</li>
+                    <li><strong>Sources jurisprudentielles</strong> : Décisions des cours et tribunaux</li>
+                    <li><strong>Sources doctrinales</strong> : Travaux des juristes et universitaires</li>
+                    <li><strong>Usages et coutumes</strong> : Pratiques répétées et reconnues comme obligatoires</li>
+                </ul>
+                
+                <p>Identifier la source adéquate est la première étape pour résoudre une situation juridique.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="section">
+        <div class="section-header">
+            <div class="section-icon"><i class="fas fa-tags"></i></div>
+            <h2 class="section-title">La qualification juridique : l'art de catégoriser</h2>
+        </div>
+        
+        <div class="content-card" style="grid-column: 1 / -1;">
+            <h3 class="card-title">Le processus de qualification</h3>
+            <p>Qualifier une situation consiste à lui appliquer une <strong>catégorie juridique</strong> précise. Cette opération intellectuelle permet de rattacher des faits concrets à des concepts juridiques abstraits.</p>
+            
+            <div class="flow-chart">
+                <div class="flow-step">
+                    <h4 class="step-title">1. Faits bruts</h4>
+                    <p>Description neutre des événements</p>
+                </div>
+                <div class="flow-step">
+                    <h4 class="step-title">2. Sélection pertinente</h4>
+                    <p>Identifier les faits juridiquement significatifs</p>
+                </div>
+                <div class="flow-step">
+                    <h4 class="step-title">3. Qualification</h4>
+                    <p>Application d'une catégorie juridique</p>
+                </div>
+            </div>
+            
+            <div class="example-box">
+                <h4 class="example-title">Exemple de qualification :</h4>
+                <p><strong>Situation :</strong> "Paul donne 500€ à Marie tous les mois"</p>
+                <p><strong>Qualifications possibles :</strong></p>
+                <ul>
+                    <li>Don manuel (si intention libérale)</li>
+                    <li>Remboursement de dette (si existence d'une obligation antérieure)</li>
+                    <li>Pension alimentaire (si lien familial et besoin)</li>
+                    <li>Rémunération (si relation professionnelle)</li>
+                </ul>
+                <p>La qualification exacte dépendra du contexte et des intentions des parties.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="section">
+        <div class="section-header">
+            <div class="section-icon"><i class="fas fa-balance-scale"></i></div>
+            <h2 class="section-title">Comprendre les faits et les actes juridiques</h2>
+        </div>
+        
+        <div class="content-grid">
+            <div class="content-card">
+                <h3 class="card-title">Les faits juridiques</h3>
+                <p>Événements ou comportements auxquels la loi attache des <strong>conséquences juridiques</strong> indépendamment de la volonté des personnes concernées.</p>
+                
+                <div class="example-box">
+                    <h4 class="example-title">Exemples :</h4>
+                    <ul>
+                        <li>Accident de la circulation</li>
+                        <li>Naissance ou décès</li>
+                        <li>Délit pénal</li>
+                        <li>Découverte d'un trésor</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="content-card">
+                <h3 class="card-title">Les actes juridiques</h3>
+                <p>Manifestations de volonté destinées à produire des <strong>effets de droit</strong>. Ils nécessitent une intention spécifique.</p>
+                
+                <div class="example-box">
+                    <h4 class="example-title">Exemples :</h4>
+                    <ul>
+                        <li>Contrat de vente</li>
+                        <li>Testament</li>
+                        <li>Mariage</li>
+                        <li>Reconnaissance de dette</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content-card" style="grid-column: 1 / -1; margin-top: 30px;">
+            <h3 class="card-title">L'application du droit à une situation</h3>
+            <p>Comprendre la dimension juridique d'une situation ouvre la voie à l'étape suivante : <a href="AppliquerLeDroit.html" style="color: var(--bleu); text-decoration: none; border-bottom: 1px dashed var(--ocre);">l'application concrète du droit</a>. Cette phase consiste à :</p>
+            <ol>
+                <li>Identifier les règles applicables</li>
+                <li>Vérifier leur validité et leur hiérarchie</li>
+                <li>Interpréter leur portée</li>
+                <li>Les appliquer aux faits qualifiés</li>
+            </ol>
+            <p>Cette application transforme la compréhension théorique en solution pratique.</p>
+        </div>
+    </div>
+    
+    <div class="button-container">
+        <button class="exercise-button">S'exercer maintenant <i class="fas fa-arrow-right"></i></button>
+    </div>
+    
+    <footer>
+        <p>© 2023 L'Odyssée Juridique - Tous droits réservés | Une exploration des architectures du droit</p>
+    </footer>
+</div>
+
+<script>
+    // Animation pour les cartes de contenu
+    document.addEventListener('DOMContentLoaded', function() {
+        const cards = document.querySelectorAll('.content-card');
+        cards.forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+        });
+        
+        setTimeout(() => {
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 200 * index);
+            });
+        }, 500);
+        
+        // Animation pour le bouton d'exercice
+        const exerciseBtn = document.querySelector('.exercise-button');
+        exerciseBtn.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-3px)';
+        });
+        
+        exerciseBtn.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+        });
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Odyssée Juridique</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Open+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --noir: #1a1a1a;
+            --beige: #e8e1d5;
+            --bleu: #3a5a78;
+            --ocre: #c27c3e;
+            --rouge: #9e2b26;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--beige);
+            color: var(--noir);
+            line-height: 1.8;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px 60px;
+        }
+        
+        .banner {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            margin-bottom: 40px;
+            border-bottom: 4px solid var(--ocre);
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: var(--noir);
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+        
+        .intro {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .intro:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--bleu), var(--ocre));
+        }
+        
+        .intro p {
+            font-size: 1.15rem;
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .conclusion {
+            font-style: italic;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+            border-top: 1px dashed rgba(0,0,0,0.1);
+            border-bottom: 1px dashed rgba(0,0,0,0.1);
+            color: var(--bleu);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+        
+        .card-content {
+            padding: 35px;
+            position: relative;
+        }
+        
+        .card h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--noir);
+            margin-top: 0;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .card h2:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--ocre);
+        }
+        
+        .card p {
+            color: #555;
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+        
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            padding: 12px 25px;
+            border-radius: 4px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            background: var(--noir);
+            color: white;
+        }
+        
+        .card-link i {
+            margin-left: 8px;
+            transition: transform 0.3s ease;
+        }
+        
+        .card-link:hover {
+            background: var(--bleu);
+        }
+        
+        .card-link:hover i {
+            transform: translateX(3px);
+        }
+        
+        .card-icon {
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            color: var(--ocre);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 100px;
+            padding: 30px;
+            color: #777;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 768px) {
+            .banner {
+                height: 200px;
+            }
+            h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+        <!-- Bannière ajoutée ici -->
+        <img src="OJ 3.png" alt="Bannière L'Odyssée Juridique" class="banner">
+        
+        <header>
+            <h1>L'Odyssée Juridique</h1>
+        </header>
+        
+     <div class="intro">
+    <p>Le droit est indissociable de la vie en commun. Qu'il s'exprime sous forme de règles écrites et bien connues, ou au contraire sous forme de coutumes ou de règles obscures, le droit prend forme et évolue progressivement, au rythme plus ou moins véloce de la société.
+	Dès l'enfance nous apprenons à comprendre des règles, à les appliquer et à tirer les conséquences de lorsque nous ne les respectons pas. Les règles cadrent nos interactions sociales de manière à leur donner un terrain commun.<br> Dès lors, on ne peut pas imaginer une vie en société, où coexistent les êtres humains sans l'apparition de règles, explicites ou implicites, qui nous aident à vivre pacifiquement.</p>
+<br>
+    <p>Ce site explore ces mécanismes avec clarté, sans simplifier leur complexité. Vous y trouverez :</p>
+    
+    <ul style="margin: 20px 0 20px 40px; list-style-type: none;">
+        <li style="margin-bottom: 12px; position: relative;">
+            <span style="position: absolute; left: -25px; color: var(--ocre);">▸</span>
+            Des <strong>analyses "décryptage"</strong> de la jurisprudence
+        </li>
+        <li style="margin-bottom: 12px; position: relative;">
+            <span style="position: absolute; left: -25px; color: var(--ocre);">▸</span>
+            Des <strong>liens entre théories et cas concrets</strong>, des contrats du quotidien aux grands arrêts
+        </li>
+		        <li style="margin-bottom: 12px; position: relative;">
+            <span style="position: absolute; left: -25px; color: var(--ocre);">▸</span>
+            Des <strong>analyses inédites</strong> sur les <strong> représentations juridiques dans les oeuvres artistiques</strong> ; ceci couvrrira aussi bien des romans classiques que des films de science-fiction, en passant par la musique et le jeu-vidéo</strong>
+        </li>
+
+        <li style="position: relative;">
+            <span style="position: absolute; left: -25px; color: var(--ocre);">▸</span>
+            Des <strong>outils pour naviguer dans les textes</strong>, comme une boussole dans l'océan juridique
+        </li>
+    </ul>
+
+    <p>Ni grimoire poussiéreux ni kit de survie, cette ressource propose des <strong>clés d'accès</strong> à ceux qui veulent apprivoiser la matière – à leur rythme.</p>
+    
+    <div class="conclusion">
+        "Le droit est un langage : difficile d'improviser sans connaître l'alphabet,<br>
+        mais fascinant une fois les premiers caractères déchiffrés."
+    </div>
+</div>
+        
+        <div class="grid">
+            <div class="card">
+                <div class="card-content">
+                    <div class="card-icon"><i class="fas fa-map-marked-alt"></i></div>
+                    <h2>Carte du Droit</h2>
+                    <p>Parcourez les territoires juridiques comme un explorateur, découvrant les frontières mouvantes entre les différentes branches du droit et leurs points de contact.</p>
+                    <a href="Carte du droit.html" class="card-link">Explorer <i class="fas fa-chevron-right"></i></a>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-content">
+                    <div class="card-icon"><i class="fas fa-pen-nib"></i></div>
+                    <h2><a href="Exercices pratiques.html" style="text-decoration: none; color: inherit;">Exercices pratiques</a></h2>
+                    <p>Mettez à l'épreuve votre compréhension des mécanismes juridiques à travers des cas concrets tirés de la pratique judiciaire et notariale.</p>
+                    <a href="Exercices pratiques.html" class="card-link">S'exercer <i class="fas fa-chevron-right"></i></a>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-content">
+                    <div class="card-icon"><i class="fas fa-theater-masks"></i></div>
+                    <h2><a href="Analyses culturelles.html" style="text-decoration: none; color: inherit;">Analyses culturelles</a></h2>
+                    <p>Décryptez comment le droit inspire et se reflète dans les œuvres artistiques, des tragédies antiques aux séries judiciaires contemporaines.</p>
+                    <a href="Analyses culturelles.html" class="card-link">Découvrir <i class="fas fa-chevron-right"></i></a>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-content">
+                    <div class="card-icon"><i class="fas fa-newspaper"></i></div>
+                    <h2><a href="Actualité juridique.html" style="text-decoration: none; color: inherit;">Actualité juridique</a></h2>
+                    <p>Suivez l'évolution vivante du droit à travers l'analyse des réformes législatives et des décisions marquantes des hautes juridictions.</p>
+                    <a href="Actualité juridique.html" class="card-link">S'informer <i class="fas fa-chevron-right"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2025 L'Odyssée Juridique - Tous droits réservés | Une exploration des architectures du droit</p>
+        </footer>
+    </div>
+</body>
+</html>

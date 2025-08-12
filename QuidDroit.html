@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qu'est-ce que le Droit ? | L'Odyssée Juridique</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Open+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --noir: #121212;
+            --beige: #e0d9cc;
+            --bleu: #2d4a63;
+            --ocre: #b06c32;
+            --rouge: #8c221d;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--beige);
+            color: var(--noir);
+            line-height: 1.8;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px 60px;
+        }
+        
+        .banner {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            margin-bottom: 40px;
+            border-bottom: 4px solid var(--ocre);
+            background: linear-gradient(135deg, var(--bleu) 0%, var(--noir) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .banner-content {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            max-width: 800px;
+        }
+        
+        .intro {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .intro:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--bleu), var(--ocre));
+        }
+        
+        .intro p {
+            font-size: 1.15rem;
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .section {
+            margin-bottom: 60px;
+            position: relative;
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--ocre);
+        }
+        
+        .section-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--bleu);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--beige);
+            font-size: 1.5rem;
+        }
+        
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: var(--noir);
+            margin: 0;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .content-card {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+        
+        .card-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            color: var(--bleu);
+            margin-top: 0;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .card-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--ocre);
+        }
+        
+        .example-box {
+            background: rgba(45, 74, 99, 0.05);
+            border-left: 4px solid var(--ocre);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .example-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            color: var(--ocre);
+            margin-top: 0;
+        }
+        
+        .pyramid {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 30px 0;
+        }
+
+        .pyramid-level {
+            background: var(--bleu);
+            color: white;
+            padding: 10px 20px;
+            margin-bottom: 5px;
+            text-align: center;
+            border-radius: 4px;
+            font-weight: 500;
+            width: 60%;
+            transition: all 0.3s ease;
+        }
+        .pyramid-level:hover {
+            background: var(--ocre);
+            transform: scale(1.05);
+        }
+        .level-1 { width: 40%; background: var(--noir);}
+        .level-2 { width: 60%; }
+        .level-3 { width: 80%; }
+        .level-4 { width: 100%; }
+
+        .highlight {
+            background: linear-gradient(120deg, rgba(176, 108, 50, 0.2) 0%, rgba(176, 108, 50, 0) 100%);
+            padding: 3px 6px;
+            border-radius: 3px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 100px;
+            padding: 30px;
+            color: #777;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 900px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="banner">
+        <div class="banner-content">
+            <h1 style="color: white; margin-bottom: 10px;">Qu'est-ce que le Droit ?</h1>
+            <p style="font-size: 1.2rem; max-width: 700px; margin: 0 auto;">Un voyage au cœur de la norme, cet outil qui façonne nos sociétés.</p>
+        </div>
+    </div>
+    
+    <div class="intro">
+        <p>Le Droit est souvent perçu comme un ensemble de lois complexes et austères. En réalité, il est bien plus que cela : c'est le <span class="highlight">système d'exploitation d'une société</span>. Il est l'ensemble des règles qui organisent la vie en commun, protègent les libertés individuelles et visent à assurer la justice et la sécurité pour tous.</p>
+        
+        <p>Comprendre ce qu'est le Droit, c'est déchiffrer le langage qui structure nos interactions, du contrat le plus simple à l'organisation de l'État. Cette page vous donne les clés fondamentales pour aborder cette notion essentielle.</p>
+    </div>
+    
+    <div class="section">
+        <div class="section-header">
+            <div class="section-icon"><i class="fas fa-gavel"></i></div>
+            <h2 class="section-title">Les Caractères de la Règle de Droit</h2>
+        </div>
+        
+        <div class="content-grid">
+            <div class="content-card">
+                <h3 class="card-title">Une Règle Générale et Abstraite</h3>
+                <p>La règle de droit ne vise personne en particulier. Elle s'adresse à des catégories de personnes (les citoyens, les conducteurs, les propriétaires...) et à des situations définies de manière impersonnelle.</p>
+                <p>Ce caractère général garantit l'<strong>égalité de tous devant la loi</strong> et protège contre l'arbitraire du pouvoir.</p>
+            </div>
+            
+            <div class="content-card">
+                <h3 class="card-title">Une Règle Obligatoire et Coercitive</h3>
+                <p>La règle de droit n'est pas un simple conseil. Elle est un <strong>commandement</strong> qui doit être respecté par tous. Pour assurer son efficacité, elle est assortie d'une sanction en cas de violation.</p>
+                <div class="example-box">
+                    <h4 class="example-title">Le rôle de l'État :</h4>
+                    <p>C'est l'État qui détient le "monopole de la contrainte légitime". Il est le seul à pouvoir imposer le respect du droit par la force (police, justice, saisies...).</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="section">
+        <div class="section-header">
+            <div class="section-icon"><i class="fas fa-sitemap"></i></div>
+            <h2 class="section-title">Le Principe Fondamental : Pas de Droit Sans Source</h2>
+        </div>
+        
+        <div class="content-card" style="grid-column: 1 / -1;">
+            <h3 class="card-title">La Hiérarchie des Normes</h3>
+            <p>Une règle n'a de valeur que si elle provient d'une autorité légitime. En France, ces sources sont organisées selon une hiérarchie stricte, souvent représentée par la <strong>pyramide de Kelsen</strong>. Chaque norme inférieure doit respecter la norme supérieure.</p>
+            
+            <div class="pyramid">
+                <div class="pyramid-level level-1">Constitution</div>
+                <div class="pyramid-level level-2">Traités Internationaux</div>
+                <div class="pyramid-level level-3">Lois</div>
+                <div class="pyramid-level level-4">Règlements (Décrets, Arrêtés)</div>
+            </div>
+
+            <p>Cette hiérarchie permet de résoudre les <strong>conflits de normes</strong> : si une loi est contraire à la Constitution, elle peut être invalidée par le Conseil constitutionnel.</p>
+            <p>À côté de ces sources écrites, la <strong>jurisprudence</strong> (décisions de justice) et la <strong>coutume</strong> jouent également un rôle essentiel dans la création et l'interprétation du droit.</p>
+        </div>
+    </div>
+    
+    <div class="section">
+        <div class="section-header">
+            <div class="section-icon"><i class="fas fa-calendar-alt"></i></div>
+            <h2 class="section-title">L'Application de la Loi dans le Temps</h2>
+        </div>
+        
+        <div class="content-card" style="grid-column: 1 / -1;">
+            <h3 class="card-title">Le Principe de Non-Rétroactivité</h3>
+            <p>Un des piliers de la sécurité juridique est que la loi ne dispose que pour l'avenir. En principe, une loi nouvelle <span class="highlight">ne peut pas s'appliquer à des situations déjà jugées ou passées</span>. On ne peut pas être condamné aujourd'hui pour un acte qui n'était pas interdit au moment où il a été commis.</p>
+            
+            <div class="example-box">
+                <h4 class="example-title">Exemple et Exception :</h4>
+                <ul>
+                    <li><strong>Principe :</strong> Si une loi augmente la limitation de vitesse à 140 km/h, vous ne pouvez pas demander l'annulation d'une amende reçue hier pour avoir roulé à 135 km/h.</li>
+                    <li><strong>Exception majeure :</strong> En droit pénal, une loi nouvelle plus douce (qui supprime une infraction ou diminue la peine) s'applique immédiatement, y compris aux faits commis avant son entrée en vigueur. C'est la <strong>rétroactivité "in mitius"</strong>.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-header">
+            <div class="section-icon"><i class="fas fa-magnifying-glass-plus"></i></div>
+            <h2 class="section-title">De la Règle Abstraite aux Faits Concrets</h2>
+        </div>
+        
+        <div class="content-card" style="grid-column: 1 / -1;">
+            <h3 class="card-title">La Prochaine Étape : La Qualification Juridique</h3>
+            <p>Maintenant que nous avons défini ce qu'est le droit, d'où il vient et comment il s'applique, une question demeure : comment fait-on le lien entre cette règle générale et une situation de la vie de tous les jours ?</p>
+            <p>C'est ici qu'intervient l'opération intellectuelle la plus cruciale pour un juriste : la <strong>qualification juridique</strong>. Elle consiste à "traduire" des faits bruts en langage juridique, à les faire entrer dans une catégorie prévue par le droit pour y attacher des conséquences précises.</p>
+            <p>Savoir identifier le droit est la première étape. Savoir l'appliquer est l'art du juriste. Pour explorer cette compétence fondamentale, nous vous invitons à consulter notre page dédiée.</p>
+             <div style="text-align: center; margin-top: 30px;">
+                <a href="ComprendreDroit.html" style="display: inline-block; background: var(--bleu); color: white; padding: 12px 25px; border-radius: 4px; text-decoration: none; font-weight: 500;">Découvrir la Qualification Juridique <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2024 L'Odyssée Juridique - Tous droits réservés | Une exploration des architectures du droit</p>
+    </footer>
+</div>
+
+</body>
+</html>

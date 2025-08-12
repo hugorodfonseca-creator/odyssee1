@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyse - Crime et Châtiment | L'Odyssée Juridique</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Open+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --noir: #1a1a1a;
+            --beige: #e8e1d5;
+            --bleu: #3a5a78;
+            --ocre: #c27c3e;
+            --rouge: #9e2b26;
+            --bleu-pale: #e3edf7;
+            --gris-chaud: #d8d2c9;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--beige);
+            color: var(--noir);
+            line-height: 1.8;
+            background-image: linear-gradient(180deg, rgba(232, 225, 213, 0.1) 0%, rgba(232, 225, 213, 0.8) 100%), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none" stroke="%23c27c3e" stroke-width="0.5" stroke-opacity="0.1"/></svg>');
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+        }
+        
+        .banner {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            margin-bottom: 30px;
+            border-bottom: 4px solid var(--ocre);
+            background: linear-gradient(45deg, var(--bleu), var(--rouge));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .banner:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M20,20 Q40,5 60,20 T100,20 L100,80 Q80,95 60,80 T20,80 Z" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></svg>');
+            background-size: 200px 200px;
+        }
+        
+        .banner-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 20px;
+            max-width: 80%;
+        }
+        
+        .banner-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: white;
+            margin: 0 0 15px 0;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+            letter-spacing: 1px;
+        }
+        
+        .banner-subtitle {
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.85);
+            max-width: 600px;
+            margin: 0 auto;
+            font-style: italic;
+        }
+        
+        .article-meta {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--gris-chaud);
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .article-content {
+            background: white;
+            padding: 50px;
+            border-radius: 8px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .article-content:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--bleu), var(--rouge));
+        }
+        
+        .section {
+            margin-bottom: 60px;
+            position: relative;
+        }
+        
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: var(--noir);
+            margin-top: 0;
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: var(--ocre);
+        }
+        
+        .section-icon {
+            position: absolute;
+            top: -10px;
+            right: 0;
+            font-size: 3rem;
+            color: var(--bleu-pale);
+            opacity: 0.4;
+            z-index: 0;
+        }
+        
+        .quote {
+            padding: 30px;
+            background: var(--bleu-pale);
+            border-left: 4px solid var(--ocre);
+            margin: 30px 0;
+            font-style: italic;
+            position: relative;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: var(--bleu);
+        }
+        
+        .quote:before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 4rem;
+            font-family: serif;
+            color: var(--ocre);
+            opacity: 0.3;
+            line-height: 1;
+        }
+        
+        .quote-author {
+            display: block;
+            text-align: right;
+            font-size: 1rem;
+            margin-top: 15px;
+            font-style: normal;
+            color: var(--noir);
+            font-family: 'Open Sans', sans-serif;
+        }
+        
+        .dual-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .comparison {
+            background: var(--gris-chaud);
+            padding: 30px;
+            border-radius: 8px;
+        }
+        
+        .comparison-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            margin-top: 0;
+            border-bottom: 1px solid var(--ocre);
+            padding-bottom: 10px;
+        }
+        
+        .philosophy-box {
+            background: linear-gradient(45deg, var(--bleu-pale), #f5f0e9);
+            padding: 25px;
+            border-radius: 8px;
+            margin: 30px 0;
+            border: 1px solid rgba(58, 90, 120, 0.15);
+        }
+        
+        .philosophy-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--bleu);
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .conclusion {
+            background: linear-gradient(to right, var(--bleu-pale), rgba(194, 124, 62, 0.1));
+            padding: 40px;
+            border-radius: 8px;
+            margin: 60px 0 30px;
+            border-left: 4px solid var(--ocre);
+            position: relative;
+        }
+        
+        .conclusion:before {
+            content: '✦';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 2rem;
+            color: var(--ocre);
+        }
+        
+        .conclusion-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            margin-top: 0;
+            color: var(--rouge);
+        }
+        
+        .artwork-reference {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-radius: 6px;
+            background-color: rgba(58, 90, 120, 0.05);
+            margin: 40px 0;
+            font-size: 0.9rem;
+            gap: 15px;
+        }
+        
+        .artwork-reference i {
+            font-size: 1.5rem;
+            color: var(--ocre);
+            min-width: 30px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 30px;
+            color: #777;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 768px) {
+            .banner {
+                height: 220px;
+            }
+            .banner-title {
+                font-size: 2.2rem;
+            }
+            .article-content {
+                padding: 30px 20px;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .dual-column {
+                grid-template-columns: 1fr;
+            }
+            .quote {
+                padding: 20px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="banner">
+        <div class="banner-content">
+            <h1 class="banner-title">Crime et Châtiment</h1>
+            <p class="banner-subtitle">L'analyse juridique et philosophique du meurtre de Raskolnikov</p>
+        </div>
+    </div>
+    
+    <div class="article-meta">
+        <div><i class="fas fa-user-circle"></i> Par le Comité de rédaction</div>
+        <div><i class="fas fa-calendar-alt"></i> 11 août 2025</div>
+    </div>
+    
+    <div class="article-content">
+        <div class="section">
+            <h2 class="section-title">Le paradoxe Raskolnikov</h2>
+            <i class="fas fa-brain section-icon"></i>
+            <p>Rodion Romanovitch Raskolnikov, protagoniste tourmenté du chef-d'œuvre de Dostoïevski, incarne la quintessence du conflit entre la théorie juridique et la réalité humaine. Son crime - le meurtre calculé d'une vieille usurière - transcende le simple fait divers pour devenir une exploration profonde des fondements de la loi, de la morale et de la justice.</p>
+            
+            <p>Le nom même de Raskolnikov est révélateur : dérivé du mot russe "raskol" signifiant schisme, il représente la fracture entre la raison et l'émotion, entre la théorie et la pratique, entre l'idéalisme et la réalité humaine. Son manifeste "Sur le crime" postule l'existence d'hommes extraordinaires au-dessus des lois communes, théorie qui s'effondre sous le poids de sa propre conscience.</p>
+            
+            <div class="quote">
+                Le droit réel et vivant ne se trouve pas dans les codes juridiques, mais dans la conscience morale de l'humanité.
+                <span class="quote-author">Fiodor Dostoïevski</span>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">Corps et esprit en conflit</h2>
+            <i class="fas fa-heartbeat section-icon"></i>
+            <p>Le roman explore magistralement la dichotomie corps-esprit à travers la déchéance physique de Raskolnikov après son crime. Alors que son esprit tente de justifier théoriquement le meurtre, son corps manifeste une répulsion physiologique incontrôlable :</p>
+            
+            <ul>
+                <li>Fièvres et délires comme manifestation de la culpabilité refoulée</li>
+                <li>Perte d'appétit et insomnies comme symptômes de la conscience torturée</li>
+                <li>Isolement social comme conséquence de la rupture avec l'ordre moral</li>
+            </ul>
+            
+            <p>Cette déconnexion entre la justification intellectuelle et la réaction physiologique remet en question toute approche purement rationnelle du droit. Le corps devient ici le tribunal ultime, jugeant le crime là où la raison échoue à trouver une justification.</p>
+            
+            <div class="dual-column">
+                <div class="comparison">
+                    <h3 class="comparison-title"><i class="fas fa-skull"></i> Crime et Châtiment</h3>
+                    <p>La pulsion meurtrière de Raskolnikov naît d'une théorie intellectuelle sur la supériorité morale. Son châtiment est intérieur, psychosomatique, précédant et surpassant la sentence légale.</p>
+                </div>
+                <div class="comparison">
+                    <h3 class="comparison-title"><i class="fas fa-eye"></i> 1984 (Orwell)</h3>
+                    <p>La pulsion de soumission chez Winston Smith découle d'un système conçu pour annihiler l'individu. Le châtiment est extérieur, institutionnalisé, visant à détruire toute résistance intérieure.</p>
+                </div>
+            </div>
+            
+            <p>Ces deux œuvres, bien que radicalement différentes, explorent les limites de l'autonomie individuelle face aux systèmes - qu'ils soient autoproclamés (Raskolnikov) ou imposés (Big Brother).</p>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">La rédemption par la souffrance</h2>
+            <i class="fas fa-dove section-icon"></i>
+            <p>Le chemin vers la rédemption dans le roman passe paradoxalement par la reconnaissance de la culpabilité et l'acceptation de la peine. Ce processus comporte plusieurs étapes juridiquement et moralement significatives :</p>
+            
+            <div class="philosophy-box">
+                <h3 class="philosophy-title"><i class="fas fa-road"></i> Les étapes de la rédemption</h3>
+                <p><strong>1. La confrontation avec Sonia</strong> - La prostituée vertueuse incarne la conscience morale que Raskolnikov a tenté de supprimer. Son influence représente la puissance rédemptrice de la compassion humaine.</p>
+                <p><strong>2. L'aveu</strong> - Plus qu'une reconnaissance légale de culpabilité, cet acte constitue une réintégration dans la communauté humaine et ses valeurs partagées.</p>
+                <p><strong>3. Le bagne</strong> - La peine n'est pas présentée comme une simple punition mais comme une opportunité de renaissance spirituelle par la souffrance expiatoire.</p>
+            </div>
+            
+            <p>Cette vision de la justice comme processus de guérison plutôt que de simple rétribution constitue une critique profonde des systèmes juridiques purement punitifs.</p>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">Contexte juridico-politique</h2>
+            <i class="fas fa-landmark section-icon"></i>
+            <p>Le roman s'inscrit dans un moment charnière de l'histoire juridique russe. Les réformes judiciaires de 1864, introduisant les procès avec jury et une plus grande indépendance judiciaire, forment l'arrière-plan de l'œuvre. Raskolnikov représente :</p>
+            
+            <ul>
+                <li>La crise de l'intelligentsia russe en quête de nouveaux fondements moraux</li>
+                <li>La tension entre les valeurs traditionnelles et les idéologies radicales</li>
+                <li>L'échec des solutions purement rationnelles aux problèmes humains</li>
+            </ul>
+            
+            <div class="artwork-reference">
+                <i class="fas fa-book"></i>
+                <div>Parallèle avec <strong>Les Misérables</strong> de Victor Hugo : Les deux œuvres explorent la relation complexe entre misère sociale et criminalité, tout en proposant des visions différentes de la rédemption par la loi et par la charité.</div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">Perspective kantienne</h2>
+            <i class="fas fa-scale-balanced section-icon"></i>
+            <p>L'échec de la théorie de Raskolnikov trouve un éclairage particulier dans la philosophie de Kant :</p>
+            
+            <div class="philosophy-box">
+                <h3 class="philosophy-title"><i class="fas fa-quote-right"></i> L'impératif catégorique</h3>
+                <p>"Agis uniquement d'après la maxime qui fait que tu peux vouloir en même temps qu'elle devienne une loi universelle."</p>
+                <p>Le crime de Raskolnikov échoue précisément à ce test : une société où chacun pourrait décider arbitrairement qui mérite de vivre serait fondamentalement intenable.</p>
+            </div>
+            
+            <p>La solution kantienne - fonder le droit sur la raison universelle plutôt que sur des calculs utilitaristes - apparaît comme l'antidote à la dangereuse théorie des "hommes extraordinaires". Le droit formel, bien qu'imparfait, protège contre l'arbitraire des jugements individuels.</p>
+        </div>
+        
+        <div class="conclusion">
+            <h3 class="conclusion-title">Conclusion : Au-delà du crime</h3>
+            <p>Crime et Châtiment dépasse largement le cadre du roman policier pour offrir une méditation profonde sur les fondements éthiques du droit. La tragédie de Raskolnikov illustre le danger des systèmes juridiques autoproclamés et la nécessité d'un droit ancré dans :</p>
+            <ul>
+                <li>La reconnaissance de la dignité humaine universelle</li>
+                <li>L'équilibre entre raison et compassion</li>
+                <li>L'acceptation de la faillibilité humaine</li>
+            </ul>
+            <p>La rédemption finale, bien qu'ambigüe, suggère que la justice véritable ne réside ni dans l'impunité des puissants ni dans la simple punition des coupables, mais dans la reconstruction de l'humanité à travers la reconnaissance de notre commune vulnérabilité.</p>
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2025 L'Odyssée Juridique - Tous droits réservés | Une exploration des architectures du droit</p>
+    </footer>
+</div>
+</body>
+</html>

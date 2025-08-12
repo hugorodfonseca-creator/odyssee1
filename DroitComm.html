@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Droit Commercial : L'Écosystème Juridique des Affaires</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;         /* Bleu nuit profond */
+            --secondary-color: #3498db;       /* Bleu vif */
+            --accent-color: #e67e22;          /* Orange dynamique */
+            --highlight-color: #f1c40f;       /* Jaune doré */
+            --light-bg: #f9f9f9;              /* Fond clair */
+            --section-bg: #ffffff;             /* Blanc */
+            --border-color: #bdc3c7;           /* Gris clair */
+            --text-color: #34495e;             /* Bleu-gris foncé */
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: var(--text-color);
+            background-color: var(--light-bg);
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            border-radius: 10px 10px 0 0;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            font-weight: 300;
+            max-width: 700px;
+            margin: 0 auto;
+            color: rgba(255, 255, 255, 0.9);
+            font-style: italic;
+        }
+        
+        .intro {
+            background-color: #e8f4fc;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--accent-color);
+            font-size: 1.1rem;
+        }
+        
+        .highlight {
+            background-color: rgba(241, 196, 15, 0.2);
+            padding: 2px 6px;
+            font-weight: bold;
+            color: var(--text-color);
+            border-radius: 3px;
+            border-left: 3px solid var(--highlight-color);
+        }
+        
+        .section {
+            background-color: var(--section-bg);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            border-top: 3px solid var(--secondary-color);
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            margin-top: 0;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border-color);
+            position: relative;
+        }
+        
+        h2::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100px;
+            height: 3px;
+            background: var(--accent-color);
+        }
+        
+        h3 {
+            color: var(--secondary-color);
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        ul, ol {
+            padding-left: 30px;
+            margin-bottom: 25px;
+        }
+        
+        li {
+            margin-bottom: 12px;
+            position: relative;
+            padding-left: 25px;
+        }
+        
+        li::before {
+            content: "•";
+            color: var(--accent-color);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        
+        .columns {
+            display: flex;
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        .column {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .panel {
+            background: #f8f9fa;
+            border-radius: 6px;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 25px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+        }
+        
+        .panel-title {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed var(--border-color);
+            font-size: 1.3rem;
+        }
+        
+        .quote {
+            font-style: italic;
+            padding: 25px;
+            border-left: 4px solid var(--accent-color);
+            background-color: rgba(231, 126, 34, 0.1);
+            margin: 30px 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 1.1rem;
+        }
+        
+        .quote p {
+            margin-bottom: 10px;
+        }
+        
+        .quote-author {
+            text-align: right;
+            font-weight: bold;
+            color: var(--primary-color);
+            font-style: normal;
+        }
+        
+        .timeline {
+            position: relative;
+            margin: 40px 0;
+            padding-left: 30px;
+            border-left: 3px solid var(--secondary-color);
+        }
+        
+        .timeline-item {
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -36px;
+            top: 5px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background-color: var(--secondary-color);
+            border: 3px solid var(--section-bg);
+            box-shadow: 0 0 0 2px var(--secondary-color);
+        }
+        
+        .timeline-date {
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+        }
+        
+        .timeline-content {
+            background-color: #f1f8fe;
+            padding: 20px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .process-steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .step {
+            flex: 1;
+            min-width: 250px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+        
+        .step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .step-number {
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: var(--accent-color);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .comparison {
+            display: flex;
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        .comparison-box {
+            flex: 1;
+            padding: 20px;
+            border-radius: 8px;
+            background: #f8f9fa;
+            border: 1px solid var(--border-color);
+        }
+        
+        .comparison-box h4 {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--primary-color);
+        }
+        
+        .conclusion {
+            background: linear-gradient(to bottom, #e8f4fc, #d6eaf8);
+            padding: 40px;
+            margin-top: 30px;
+            border-radius: 8px;
+            border-top: 3px solid var(--accent-color);
+        }
+        
+        .resources {
+            background-color: #f1f8fe;
+            padding: 25px;
+            border-radius: 6px;
+            margin-top: 30px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .resources h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+            text-align: center;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+            background-color: rgba(52, 152, 219, 0.05);
+            font-style: italic;
+            margin-top: 30px;
+            border-radius: 0 0 10px 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .columns, .comparison, .process-steps {
+                flex-direction: column;
+            }
+            
+            .step {
+                min-width: auto;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>LE DROIT COMMERCIAL</h1>
+        <p class="subtitle">L'Écosystème Juridique des Affaires, des Sociétés et du Commerce</p>
+    </header>
+    
+    <div class="intro">
+        <p>Imaginez un monde sans règles commerciales : pas de contrats fiables, pas de propriété protégée, pas de résolution des litiges. Le droit commercial est l'invisible architecte qui structure nos échanges économiques, du petit artisan au grand groupe multinational.</p>
+        <p>Ce droit dynamique, en constante évolution, constitue le cadre juridique de toutes les activités commerciales. Il régit le statut du commerçant, les sociétés commerciales, les actes de commerce, et bien plus encore.</p>
+        <p>Plongez avec nous dans cet univers fascinant où le droit rencontre les réalités économiques, des fonds de commerce aux baux commerciaux, en passant par les défis du commerce numérique.</p>
+    </div>
+    
+    <div class="section">
+        <h2>1. Le Droit Commercial : Qu'est-ce que c'est exactement ?</h2>
+        
+        <p>Le droit commercial est une branche du droit privé qui régit spécifiquement les activités commerciales et les commerçants. Contrairement au droit civil général, il se caractérise par :</p>
+        
+        <div class="columns">
+            <div class="column">
+                <h3>Champ d'application</h3>
+                <ul>
+                    <li><span class="highlight">Actes de commerce</span> : achat pour revente, opérations de banque, activités manufacturières</li>
+                    <li><span class="highlight">Commerçants</span> : personnes exerçant des actes de commerce de manière habituelle</li>
+                    <li><span class="highlight">Sociétés commerciales</span> : SA, SARL, SAS, etc.</li>
+                    <li><span class="highlight">Instruments de paiement</span> : chèques, lettres de change</li>
+                </ul>
+            </div>
+            
+            <div class="column">
+                <h3>Spécificités</h3>
+                <ul>
+                    <li><span class="highlight">Rapidité</span> : procédures accélérées pour s'adapter au rythme des affaires</li>
+                    <li><span class="highlight">Souplesse</span> : plus grande liberté contractuelle qu'en droit civil</li>
+                    <li><span class="highlight">Protection des tiers</span> : règles de publicité légale (RCS)</li>
+                    <li><span class="highlight">Tribunaux spécialisés</span> : tribunaux de commerce</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="quote">
+            <p>"Le droit commercial est le droit des opérations rapides. Il doit concilier sécurité et célérité."</p>
+            <p class="quote-author">Jean Hilaire, historien du droit commercial</p>
+        </div>
+    </div>
+    
+    <div class="section">
+        <h2>2. Le Commerçant : Statut, Droits et Obligations</h2>
+        
+        <p>Être commerçant, ce n'est pas seulement vendre des produits ou services. C'est un statut juridique spécifique qui implique droits et obligations.</p>
+        
+        <div class="process-steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h4>Définition du Commerçant</h4>
+                <p>Personne physique ou morale qui :</p>
+                <ul>
+                    <li>Effectue des actes de commerce</li>
+                    <li>De manière habituelle</li>
+                    <li>À titre professionnel</li>
+                    <li>Pour son propre compte</li>
+                </ul>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">2</div>
+                <h4>Obligations Clés</h4>
+                <ul>
+                    <li>Immatriculation au <span class="highlight">Registre du Commerce et des Sociétés (RCS)</span></li>
+                    <li>Tenue d'une comptabilité régulière</li>
+                    <li>Respect des règles de concurrence</li>
+                    <li>Paiement des cotisations sociales et fiscales</li>
+                </ul>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">3</div>
+                <h4>Droits Fondamentaux</h4>
+                <ul>
+                    <li>Droit au bail commercial</li>
+                    <li>Protection de la propriété commerciale</li>
+                    <li>Accès au crédit-bail</li>
+                    <li>Bénéfice des procédures collectives</li>
+                </ul>
+            </div>
+        </div>
+        
+        <h3>La Révolution de l'Auto-Entrepreneur</h3>
+        <p>Depuis 2008, le régime de l'auto-entrepreneur (maintenant micro-entrepreneur) a démocratisé l'accès au statut de commerçant :</p>
+        <ul>
+            <li>Simplification des formalités de création</li>
+            <li>Régime fiscal et social simplifié</li>
+            <li>Plafonds de chiffre d'affaires spécifiques</li>
+            <li>Pas de TVA à collecter en dessous des seuils</li>
+        </ul>
+    </div>
+    
+    <div class="section">
+        <h2>3. Le Droit des Sociétés Commerciales</h2>
+        
+        <p>Le droit des sociétés est le cœur battant du droit commercial. Il régit la création, le fonctionnement et la dissolution des structures commerciales.</p>
+        
+        <div class="panel">
+            <div class="panel-title">Les Formes Juridiques de Sociétés</div>
+            <div class="comparison">
+                <div class="comparison-box">
+                    <h4>SARL</h4>
+                    <p>Société à Responsabilité Limitée</p>
+                    <ul>
+                        <li>1 à 100 associés</li>
+                        <li>Capital variable</li>
+                        <li>Responsabilité limitée aux apports</li>
+                        <li>Gérance flexible</li>
+                    </ul>
+                </div>
+                
+                <div class="comparison-box">
+                    <h4>SAS</h4>
+                    <p>Société par Actions Simplifiée</p>
+                    <ul>
+                        <li>Très souple statutairement</li>
+                        <li>1 associé minimum (SASU)</li>
+                        <li>Adaptée aux start-up</li>
+                        <li>Dirigeant assimilé salarié</li>
+                    </ul>
+                </div>
+                
+                <div class="comparison-box">
+                    <h4>SA</h4>
+                    <p>Société Anonyme</p>
+                    <ul>
+                        <li>7 associés minimum</li>
+                        <li>Conseil d'administration</li>
+                        <li>Capital minimum 37 000€</li>
+                        <li>Adaptée aux grandes structures</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <h3>Vie des Sociétés : De la Création à la Dissolution</h3>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-date">Étape 1</div>
+                <div class="timeline-content">
+                    <h4>Constitution</h4>
+                    <ul>
+                        <li>Rédaction des statuts</li>
+                        <li>Dépôt du capital social</li>
+                        <li>Publication dans un journal d'annonces légales</li>
+                        <li>Immatriculation au RCS</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-date">Étape 2</div>
+                <div class="timeline-content">
+                    <h4>Fonctionnement</h4>
+                    <ul>
+                        <li>Tenue des assemblées générales</li>
+                        <li>Approbation des comptes annuels</li>
+                        <li>Respect des obligations comptables</li>
+                        <li>Déclarations fiscales et sociales</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-date">Étape 3</div>
+                <div class="timeline-content">
+                    <h4>Transformation/Dissolution</h4>
+                    <ul>
+                        <li>Changement de forme juridique</li>
+                        <li>Fusion-acquisition</li>
+                        <li>Procédures collectives (redressement/liquidation)</li>
+                        <li>Dissolution et liquidation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="section">
+        <h2>4. Les Outils du Commerce : Fonds, Baux et Actes</h2>
+        
+        <div class="columns">
+            <div class="column">
+                <h3>Le Fonds de Commerce</h3>
+                <p>Concept clé du droit commercial français, le fonds de commerce est un bien incorporel composé de :</p>
+                <ul>
+                    <li>La clientèle</li>
+                    <li>L'enseigne et le nom commercial</li>
+                    <li>Le droit au bail</li>
+                    <li>Les licences et autorisations</li>
+                    <li>Le matériel et les marchandises</li>
+                </ul>
+                <p>Il peut être vendu, loué ou apporté en garantie (nantissement).</p>
+            </div>
+            
+            <div class="column">
+                <h3>Le Bail Commercial</h3>
+                <p>Pièce maîtresse de la stabilité commerciale :</p>
+                <ul>
+                    <li>Durée minimale de 9 ans</li>
+                    <li>Droit au renouvellement</li>
+                    <li>Indemnité d'éviction en cas de non-renouvellement</li>
+                    <li>Revalorisation annuelle du loyer</li>
+                    <li>Droit de céder le bail avec le fonds</li>
+                </ul>
+                <p>Protège l'investissement du commerçant dans son local.</p>
+            </div>
+        </div>
+        
+        <h3>Les Actes de Commerce</h3>
+        <p>Le Code de commerce définit précisément ce qui constitue un acte de commerce :</p>
+        <ul>
+            <li>Achat de biens pour revente</li>
+            <li>Opérations de manufacture</li>
+            <li>Opérations de banque, change et crédit</li>
+            <li>Entreprises de transport</li>
+            <li>Location de meubles</li>
+            <li>Opérations sur immeubles par des commerçants</li>
+        </ul>
+    </div>
+    
+    <div class="section">
+        <h2>5. Perspectives Historiques : Des Marchands Romains au Droit Moderne</h2>
+        
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-date">Droit Romain</div>
+                <div class="timeline-content">
+                    <h4>Les Origines Antiques</h4>
+                    <p>Dès l'Antiquité, le commerce nécessite un cadre juridique :</p>
+                    <ul>
+                        <li>Droit maritime rhodien (IIIᵉ siècle av. J.-C.)</li>
+                        <li>Actio institoria pour les représentants commerciaux</li>
+                        <li>Droit des sociétés (societas)</li>
+                        <li>Contrats commerciaux spécifiques</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-date">Moyen Âge</div>
+                <div class="timeline-content">
+                    <h4>L'Âge d'Or des Foires</h4>
+                    <ul>
+                        <li>Apparition des juridictions consulaires</li>
+                        <li>Droit des marchands (lex mercatoria)</li>
+                        <li>Lettres de change et techniques bancaires</li>
+                        <li>Statuts des corporations</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-date">1807</div>
+                <div class="timeline-content">
+                    <h4>Code de Commerce Napoléonien</h4>
+                    <ul>
+                        <li>Première codification moderne</li>
+                        <li>Création des tribunaux de commerce</li>
+                        <li>Statut du commerçant</li>
+                        <li>Règles sur les faillites</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-date">2000</div>
+                <div class="timeline-content">
+                    <h4>Réformes Contemporaines</h4>
+                    <ul>
+                        <li>Nouveau Code de commerce (2000)</li>
+                        <li>Loi PACTE (2019) pour la croissance des entreprises</li>
+                        <li>Adaptation au commerce électronique</li>
+                        <li>Droit des sociétés modernisé</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="quote">
+            <p>"Le droit commercial est né de la pratique des affaires avant d'être formalisé par les juristes. Il reste toujours à l'écoute des réalités économiques."</p>
+            <p class="quote-author">Éric Loquin, professeur de droit</p>
+        </div>
+    </div>
+    
+    <div class="conclusion">
+        <h2>Le Droit Commercial : Un Écosystème en Évolution Permanente</h2>
+        
+        <p>Le droit commercial est bien plus qu'un ensemble de règles : c'est un écosystème vivant qui s'adapte constamment aux transformations économiques. De la révolution numérique à l'économie collaborative, il doit sans cesse évoluer pour :</p>
+        
+        <div class="process-steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h4>Sécuriser les échanges</h4>
+                <p>En offrant un cadre juridique stable pour les transactions commerciales, qu'elles soient locales ou internationales.</p>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">2</div>
+                <h4>Protéger les acteurs</h4>
+                <p>En équilibrant les droits des commerçants, des consommateurs et des investisseurs.</p>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">3</div>
+                <h4>Encourager l'innovation</h4>
+                <p>En créant des statuts adaptés aux nouvelles formes d'entreprises (start-up, plateformes).</p>
+            </div>
+        </div>
+        
+        <p>Au fil des siècles, des marchands romains aux géants du numérique, le droit commercial a toujours su concilier tradition et innovation. Aujourd'hui plus que jamais, il reste cet indispensable "langage commun" qui permet à l'économie de fonctionner, aux entreprises de grandir, et aux idées entrepreneuriales de devenir réalité.</p>
+        
+        <div class="resources">
+            <h3>Pour Aller Plus Loin</h3>
+            <ul>
+                <li>Code de commerce français (version consolidée)</li>
+                <li>Michel Germain, "Traité de droit commercial"</li>
+                <li>Philippe Merle, "Droit commercial - Sociétés commerciales"</li>
+                <li>Jean Hilaire, "Introduction historique au droit commercial"</li>
+                <li>Revue des sociétés (édition Dalloz)</li>
+            </ul>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Article pédagogique sur le droit commercial - © 2023</p>
+        <p>"Le commerce est l'art de produire et d'échanger, le droit commercial en est l'architecture juridique."</p>
+    </footer>
+</body>
+</html>

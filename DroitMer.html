@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Droit de la Mer : La Constitution des Océans</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+--sea-blue: #004c99;
+--sea-green: #00997a;
+--sea-blue-light: #4da6ff;
+--sea-sand: #f0e6d2;
+--light-bg: #f0f8ff;
+--section-bg: #ffffff;
+--text: #333;
+--border: #e0e0e0;
+}
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.7;
+        color: var(--text);
+        background: linear-gradient(135deg, #f0f8ff 0%, #e6f7ff 100%);
+        padding: 20px;
+    }
+    
+    .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        background-color: var(--section-bg);
+        border-radius: 15px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        overflow: hidden;
+    }
+    
+    header {
+        background: linear-gradient(120deg, var(--sea-blue), #003366);
+        color: white;
+        padding: 50px 40px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .waves {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 100px;
+        background: url('data:image/svg+xml;utf8,<svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.2)" fill-opacity="1" d="M0,160L48,176C96,192,192,224,288,229.3C384,235,480,213,576,186.7C672,160,768,128,864,128C960,128,1056,160,1152,170.7C1248,181,1344,171,1392,165.3L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+    
+    h1 {
+        font-size: 2.6rem;
+        margin-bottom: 15px;
+        position: relative;
+        text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+    
+    .subtitle {
+        font-size: 1.3rem;
+        font-weight: 300;
+        max-width: 800px;
+        margin: 0 auto;
+        color: rgba(255, 255, 255, 0.9);
+        position: relative;
+    }
+    
+    .intro {
+        background: linear-gradient(to right, #e6f7ff, #f0f8ff);
+        padding: 40px;
+        border-radius: 0 0 15px 15px;
+        margin-bottom: 30px;
+        position: relative;
+        border-top: 4px solid var(--sea-green);
+    }
+    
+    .intro p {
+        margin-bottom: 20px;
+        font-size: 1.1rem;
+    }
+    
+    .highlight {
+        background: linear-gradient(to right, #a6d8d1, #ccebe8);
+        padding: 3px 8px;
+        font-weight: bold;
+        color: #000;
+        border-radius: 4px;
+        border-left: 3px solid var(--sea-green);
+    }
+    
+    .section {
+        background-color: var(--section-bg);
+        padding: 35px;
+        border-radius: 10px;
+        margin: 0 30px 40px;
+        position: relative;
+        border-left: 5px solid var(--sea-blue);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    
+    .section:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    }
+    
+    h2 {
+        color: var(--sea-blue);
+        margin-top: 0;
+        margin-bottom: 25px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid var(--border);
+        position: relative;
+        font-size: 1.8rem;
+    }
+    
+    h2::after {
+        content: "";
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 100px;
+        height: 4px;
+        background: var(--sea-green);
+    }
+    
+    h3 {
+        color: var(--sea-blue);
+        margin-top: 30px;
+        margin-bottom: 18px;
+        position: relative;
+        padding-left: 15px;
+    }
+    
+    h3::before {
+        content: "•";
+        position: absolute;
+        left: 0;
+        color: var(--sea-green);
+    }
+    
+    ul, ol {
+        padding-left: 30px;
+        margin-bottom: 25px;
+    }
+    
+    li {
+        margin-bottom: 12px;
+        position: relative;
+        padding-left: 15px;
+    }
+    
+    li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 8px;
+        width: 8px;
+        height: 8px;
+        background: var(--sea-green);
+        border-radius: 50%;
+    }
+            
+    .timeline-container {
+        position: relative;
+        margin: 35px 0;
+        padding-left: 20px;
+        border-left: 3px solid var(--sea-blue);
+    }
+
+    .timeline-item {
+        margin-bottom: 30px;
+        position: relative;
+        padding-left: 35px;
+    }
+    
+    .timeline-item::before {
+        content: "";
+        position: absolute;
+        left: -11px;
+        top: 5px;
+        width: 18px;
+        height: 18px;
+        background: white;
+        border: 3px solid var(--sea-blue);
+        border-radius: 50%;
+        z-index: 1;
+    }
+
+    .timeline-item h4 {
+        color: var(--sea-blue);
+        margin-bottom: 10px;
+        font-size: 1.2rem;
+    }
+
+    .institutions-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+        margin: 35px 0;
+    }
+    
+    .institution-card {
+        background: #f5f9ff;
+        border-radius: 10px;
+        padding: 25px;
+        border-left: 4px solid var(--sea-blue);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        transition: all 0.4s ease;
+    }
+    
+    .institution-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    
+    .institution-card h4 {
+        display: flex;
+        align-items: center;
+        color: var(--sea-blue);
+        margin-top: 0;
+        margin-bottom: 15px;
+    }
+    
+    .institution-card h4 i {
+        margin-right: 12px;
+        background: var(--sea-green);
+        color: white;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .quote {
+        font-style: italic;
+        padding: 25px;
+        border-left: 4px solid var(--sea-green);
+        background-color: rgba(0, 153, 122, 0.07);
+        margin: 30px 0;
+        border-radius: 0 10px 10px 0;
+        position: relative;
+    }
+    
+    .quote::before {
+        content: "“";
+        position: absolute;
+        top: -20px;
+        left: 10px;
+        font-size: 5rem;
+        color: var(--sea-green);
+        opacity: 0.2;
+        font-family: Georgia, serif;
+    }
+    
+    .quote p {
+        margin-bottom: 10px;
+        font-size: 1.1rem;
+    }
+    
+    .quote-author {
+        text-align: right;
+        font-weight: bold;
+        color: var(--sea-blue);
+        font-style: normal;
+    }
+    
+    .zones-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+        margin: 35px 0;
+    }
+    
+    .zone-card {
+        background: #fff;
+        border-radius: 10px;
+        padding: 25px;
+        border: 2px solid var(--sea-blue-light);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        border-top: 5px solid var(--sea-blue);
+    }
+    
+    .zone-card h4 {
+        display: flex;
+        align-items: center;
+        color: var(--sea-blue);
+        margin-top: 0;
+        margin-bottom: 15px;
+        font-size: 1.2rem;
+    }
+    
+    .zone-card h4 i {
+        margin-right: 12px;
+        color: var(--sea-green);
+        font-size: 1.5rem;
+    }
+    
+    .comparison {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+        margin: 35px 0;
+    }
+    
+    .comparison-box {
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        border-top: 4px solid var(--sea-blue);
+        background: #f9feff;
+    }
+    
+    .comparison-box h4 {
+        text-align: center;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid var(--border);
+        color: var(--sea-blue);
+    }
+    
+    .conclusion {
+        background: linear-gradient(135deg, #003366, var(--sea-blue));
+        color: white;
+        padding: 50px;
+        border-radius: 15px;
+        margin: 40px 30px 30px;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .conclusion::before {
+        content: "\f77b"; /* Font Awesome anchor icon */
+        font-family: 'Font Awesome 6 Free';
+        font-weight: 900;
+        position: absolute;
+        top: -20px;
+        right: -20px;
+        font-size: 150px;
+        color: white;
+        opacity: 0.1;
+        transform: rotate(-15deg);
+    }
+    
+    .conclusion h2 {
+        color: white;
+        border-bottom: 2px solid var(--sea-green);
+    }
+    
+    .conclusion h2::after {
+        background: var(--sea-green);
+    }
+    
+    .conclusion ul li::before {
+        background: var(--sea-green);
+    }
+    
+    footer {
+        text-align: center;
+        padding: 30px;
+        color: #777;
+        font-size: 0.95rem;
+        border-top: 1px solid var(--border);
+        background-color: rgba(0, 0, 0, 0.02);
+    }
+    
+    @media (max-width: 768px) {
+        .section {
+            margin: 0 15px 30px;
+            padding: 25px;
+        }
+        
+        h1 {
+            font-size: 2rem;
+        }
+        
+        .intro {
+            padding: 30px 20px;
+        }
+        
+        .conclusion {
+            padding: 30px 20px;
+            margin: 30px 15px 15px;
+        }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<div class="waves"></div>
+<h1>Droit de la Mer</h1>
+<p class="subtitle">La Constitution mondiale des Océans</p>
+</header>
+
+    <div class="intro">
+        <p>Couvrant plus de 70% de la surface de notre planète, les océans sont le berceau de la vie, un moteur du climat et un espace vital pour le commerce et les ressources. Comment réguler cet immense territoire qui n'appartient à personne et à tout le monde à la fois ? C'est le défi monumental relevé par le droit de la mer.</p>
+        <p>De l'antique principe de la "liberté des mers" aux complexes négociations modernes, le droit de la mer a évolué pour devenir l'un des piliers du droit international public. Il cherche à équilibrer les intérêts souverains des États côtiers avec les libertés de la communauté internationale, créant un ordre juridique pour les mers et les océans.</p>
+        <p>Cet article explore la <span class="highlight">Convention des Nations Unies sur le droit de la mer (CNUDM)</span>, véritable "constitution des océans", qui régit toutes les activités maritimes, de la navigation à l'exploitation des fonds marins.</p>
+    </div>
+    
+    <div class="section">
+        <h2>I. D'un Océan sans Lois à un Ordre Juridique Mondial</h2>
+        <p>L'histoire du droit de la mer est celle d'une tension constante entre deux idées : la souveraineté des États sur les eaux proches de leurs côtes et la liberté de navigation pour tous.</p>
+        
+        <div class="timeline-container">
+            <div class="timeline-item">
+                <h4>17ème siècle : La "Bataille des Livres"</h4>
+                <p>Le juriste néerlandais Hugo Grotius publie "Mare Liberum" (La Mer Libre), plaidant pour une liberté totale de navigation et de pêche. L'Anglais John Selden lui répond avec "Mare Clausum" (La Mer Fermée), défendant le droit des États à s'approprier des zones maritimes.</p>
+            </div>
+            
+            <div class="timeline-item">
+                <h4>18ème - 19ème siècles : La Règle du "Coup de Canon"</h4>
+                <p>Un consensus émerge : la souveraineté d'un État s'étend jusqu'à la portée d'un coup de canon tiré depuis la côte, soit environ 3 milles marins. Au-delà, c'est la "haute mer", un espace de liberté.</p>
+            </div>
+
+            <div class="timeline-item">
+                <h4>1945 : La Proclamation Truman</h4>
+                <p>Le président américain Harry S. Truman revendique la juridiction des États-Unis sur les ressources naturelles de son plateau continental, au-delà des 3 milles traditionnels. Cette décision unilatérale déclenche une vague de revendications similaires dans le monde.</p>
+            </div>
+
+            <div class="timeline-item">
+                <h4>1958 - 1982 : L'Ère des Nations Unies</h4>
+                <p>Après plusieurs conférences infructueuses, la troisième Conférence des Nations Unies sur le droit de la mer (1973-1982) aboutit à l'adoption de la <span class="highlight">Convention de Montego Bay (CNUDM)</span>. Elle entre en vigueur en 1994 et constitue aujourd'hui le cadre juridique principal.</p>
+            </div>
+        </div>
+        
+        <div class="quote">
+            <p>"La Convention représente une tentative globale d'établir un régime juridique pour les mers et les océans qui soit à la fois juste et équitable pour tous les États, qu'ils soient côtiers ou sans littoral."</p>
+            <p class="quote-author">Tommy Koh, Président de la 3ème Conférence de l'ONU sur le droit de la mer</p>
+        </div>
+    </div>
+    
+    <div class="section">
+        <h2>II. L'Anatomie d'un Océan : Les Zones Maritimes</h2>
+        <p>La CNUDM a mis fin au chaos des revendications unilatérales en définissant précisément une série de zones maritimes, chacune dotée d'un régime juridique spécifique.</p>
+        
+        <div class="zones-container">
+            <div class="zone-card">
+                <h4><i class="fas fa-water"></i> Mer Territoriale</h4>
+                <p><strong>Jusqu'à 12 milles marins</strong> de la côte. L'État côtier y exerce sa pleine souveraineté, mais doit accorder un "droit de passage inoffensif" aux navires étrangers.</p>
+            </div>
+            
+            <div class="zone-card">
+                <h4><i class="fas fa-map-marked-alt"></i> Zone Contiguë</h4>
+                <p><strong>De 12 à 24 milles marins</strong>. L'État côtier peut y exercer les contrôles nécessaires pour prévenir et réprimer les infractions à ses lois douanières, fiscales, sanitaires ou d'immigration.</p>
+            </div>
+
+            <div class="zone-card">
+                <h4><i class="fas fa-fish"></i> Zone Économique Exclusive (ZEE)</h4>
+                <p><strong>Jusqu'à 200 milles marins</strong>. L'État côtier y a des droits souverains pour l'exploration, l'exploitation et la gestion des ressources naturelles (pêche, pétrole, gaz), mais les autres États conservent la liberté de navigation et de survol.</p>
+            </div>
+
+            <div class="zone-card">
+                <h4><i class="fas fa-mountain"></i> Plateau Continental</h4>
+                <p>Le prolongement naturel du territoire terrestre sous la mer. Peut s'étendre au-delà de 200 milles. L'État côtier y a des droits exclusifs sur les ressources du sol et du sous-sol (hydrocarbures, minéraux).</p>
+            </div>
+            
+            <div class="zone-card">
+                <h4><i class="fas fa-globe-ocean"></i> Haute Mer</h4>
+                <p>Les eaux situées au-delà de la ZEE. Espace ouvert à tous les États, régie par le principe de liberté : navigation, survol, pêche, pose de câbles, recherche scientifique.</p>
+            </div>
+
+            <div class="zone-card">
+                <h4><i class="fas fa-gem"></i> La "Zone"</h4>
+                <p>Les fonds marins et leur sous-sol au-delà des limites de la juridiction nationale. Ses ressources sont considérées comme <span class="highlight">"patrimoine commun de l'humanité"</span> et gérées par l'Autorité Internationale des Fonds Marins.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>III. Les Gardiens du Droit : Les Institutions Clés</h2>
+        <p>Pour mettre en œuvre ce cadre complexe, la CNUDM a créé trois organes indépendants :</p>
+        
+        <div class="institutions-grid">
+            <div class="institution-card">
+                <h4><i class="fas fa-balance-scale"></i> Tribunal International du Droit de la Mer (TIDM)</h4>
+                <p>Siégeant à Hambourg, il est compétent pour régler les différends relatifs à l'interprétation ou à l'application de la Convention. Ses décisions sont contraignantes pour les parties au litige.</p>
+            </div>
+            
+            <div class="institution-card">
+                <h4><i class="fas fa-cogs"></i> Autorité Internationale des Fonds Marins (AIFM)</h4>
+                <p>Basée en Jamaïque, elle organise et contrôle les activités relatives aux ressources minérales dans la "Zone" (les fonds marins internationaux) au nom de l'humanité tout entière.</p>
+            </div>
+            
+            <div class="institution-card">
+                <h4><i class="fas fa-ruler-combined"></i> Commission des Limites du Plateau Continental (CLPC)</h4>
+                <p>Composée d'experts en géologie et hydrographie, elle examine les demandes des États côtiers pour étendre leur plateau continental au-delà de 200 milles marins et émet des recommandations techniques.</p>
+            </div>
+        </div>
+
+        <h3>Le règlement des différends</h3>
+        <p>La CNUDM a établi un système complet et flexible pour le règlement pacifique des différends. Les États parties sont tenus de régler leurs différends par des moyens pacifiques de leur choix. S'ils n'y parviennent pas, la Convention prévoit des procédures obligatoires aboutissant à des décisions contraignantes, une caractéristique révolutionnaire en droit international :</p>
+        <ol>
+            <li><strong>Choix de la procédure :</strong> Les États peuvent choisir entre le TIDM, la Cour Internationale de Justice (CIJ), un tribunal arbitral ou un tribunal arbitral spécial.</li>
+            <li><strong>Saisine :</strong> Si les négociations échouent, toute partie à un différend peut le soumettre à la juridiction compétente.</li>
+            <li><strong>Décision :</strong> La décision rendue est obligatoire et définitive pour les parties.</li>
+        </ol>
+    </div>
+    
+    <div class="section">
+        <h2>IV. Les Grands Principes et Enjeux Contemporains</h2>
+        <p>Au-delà du découpage des zones, le droit de la mer régit de nombreux usages de l'océan et fait face à de nouveaux défis.</p>
+        
+        <div class="comparison">
+            <div class="comparison-box">
+                <h4><i class="fas fa-ship"></i> Liberté de Navigation</h4>
+                <ul>
+                    <li><strong>Passage inoffensif :</strong> Droit pour les navires de tous les États de traverser la mer territoriale d'un autre État de manière continue et rapide.</li>
+                    <li><strong>Passage en transit :</strong> Régime plus libre s'appliquant aux détroits servant à la navigation internationale (ex: détroit de Gibraltar), où la liberté de navigation et de survol ne peut être entravée.</li>
+                </ul>
+            </div>
+            
+            <div class="comparison-box">
+                <h4><i class="fas fa-shield-alt"></i> Protection de l'Environnement Marin</h4>
+                <ul>
+                    <li><strong>Obligation générale :</strong> Les États ont l'obligation de protéger et de préserver le milieu marin.</li>
+                    <li><strong>Lutte contre la pollution :</strong> La Convention fixe des règles pour prévenir, réduire et maîtriser la pollution de toutes les sources (tellurique, navires, atmosphérique, immersion).</li>
+                </ul>
+            </div>
+
+            <div class="comparison-box">
+                <h4><i class="fas fa-microscope"></i> Recherche Scientifique Marine</h4>
+                <ul>
+                    <li><strong>Principe :</strong> Tous les États ont le droit de mener des recherches scientifiques marines.</li>
+                    <li><strong>Consentement :</strong> La recherche dans la ZEE et sur le plateau continental d'un État nécessite son consentement, qui doit en principe être accordé.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="quote">
+            <p>"La haute mer sera réservée à des fins pacifiques. Aucun État ne peut légitimement prétendre soumettre une partie quelconque de la haute mer à sa souveraineté."</p>
+            <p class="quote-author">Article 88 & 89, Convention des Nations Unies sur le droit de la mer</p>
+        </div>
+    </div>
+
+    <div class="conclusion">
+        <h2>Conclusion : Un Cadre Juridique Face aux Défis du 21ème Siècle</h2>
+        <p>La Convention des Nations Unies sur le droit de la mer est l'un des traités multilatéraux les plus importants de l'histoire. Elle fournit un cadre stable et prévisible pour la gouvernance des océans, essentiel à la paix et à la sécurité internationales.</p>
+        
+        <ul>
+            <li><strong>Un succès diplomatique</strong> qui a codifié des siècles de coutumes et introduit des concepts novateurs.</li>
+            <li><strong>Un équilibre délicat</strong> entre les droits souverains des États côtiers et les libertés de la communauté internationale.</li>
+            <li><strong>Un pilier de l'ordre mondial</strong> qui favorise la coopération et prévient les conflits sur les deux tiers du globe.</li>
+        </ul>
+        
+        <p>Cependant, ce cadre est confronté à d'immenses défis : le changement climatique (montée des eaux, acidification), la perte de biodiversité, la pollution plastique, la pêche illicite, et la course à l'exploitation des ressources des grands fonds marins. La récente adoption du Traité sur la haute mer (BBNJ) en 2023 pour la protection de la biodiversité au-delà des juridictions nationales montre que <span class="highlight">le droit de la mer continue d'évoluer</span> pour répondre à ces enjeux cruciaux.</p>
+        
+        <p>L'avenir de la santé de notre planète dépendra de la capacité de la communauté internationale à mettre en œuvre et à renforcer cette "constitution des océans".</p>
+    </div>
+    
+    <footer>
+        <p>Article pédagogique sur le droit de la mer - © 2024</p>
+        <p>Source : Fondé sur la Convention des Nations Unies sur le droit de la mer (CNUDM) et la doctrine juridique internationale.</p>
+    </footer>
+</div>
+</body>
+</html>

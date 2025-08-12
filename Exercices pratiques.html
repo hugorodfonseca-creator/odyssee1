@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercices et méthodologie juridiques | L'Odyssée Juridique</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Open+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --noir: #121212;
+            --beige: #e0d9cc;
+            --bleu: #2d4a63;
+            --ocre: #b06c32;
+            --rouge: #8c221d;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--beige);
+            color: var(--noir);
+            line-height: 1.8;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px 60px;
+        }
+        
+        .banner {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            margin-bottom: 40px;
+            border-bottom: 4px solid var(--ocre);
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: var(--noir);
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .title-icon {
+            font-size: 2.5rem;
+            color: var(--ocre);
+        }
+        
+        .computer-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--bleu);
+            border-radius: 8px;
+            position: relative;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .computer-icon:before {
+            content: '';
+            position: absolute;
+            width: 80%;
+            height: 60%;
+            background: var(--beige);
+            top: 20%;
+            left: 10%;
+            border-radius: 2px;
+        }
+        
+        .computer-icon:after {
+            content: '';
+            position: absolute;
+            width: 15px;
+            height: 25px;
+            background: var(--noir);
+            bottom: -15px;
+            right: -10px;
+            border-radius: 3px;
+            transform: rotate(30deg);
+        }
+        
+        .intro {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .intro:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--bleu), var(--ocre));
+        }
+        
+        .intro p {
+            font-size: 1.15rem;
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .exercise-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .exercise-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+        
+        .exercise-content {
+            padding: 35px;
+            position: relative;
+        }
+        
+        .exercise-card h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--noir);
+            margin-top: 0;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .exercise-card h2:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--ocre);
+        }
+        
+        .exercise-card p {
+            color: #555;
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+        
+        .exercise-link {
+            display: inline-flex;
+            align-items: center;
+            padding: 12px 25px;
+            border-radius: 4px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            background: var(--noir);
+            color: white;
+        }
+        
+        .exercise-link i {
+            margin-left: 8px;
+            transition: transform 0.3s ease;
+        }
+        
+        .exercise-link:hover {
+            background: var(--bleu);
+        }
+        
+        .exercise-link:hover i {
+            transform: translateX(3px);
+        }
+        
+        .exercise-icon {
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            color: var(--ocre);
+        }
+        
+        .section-divider {
+            text-align: center;
+            margin: 60px 0 40px;
+            position: relative;
+        }
+        
+        .section-divider span {
+            background: white;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--bleu);
+            font-style: italic;
+        }
+        
+        .section-divider:before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: rgba(0,0,0,0.1);
+            z-index: 0;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 100px;
+            padding: 30px;
+            color: #777;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 768px) {
+            .banner {
+                height: 200px;
+            }
+            h1 {
+                font-size: 2.5rem;
+                flex-direction: column;
+            }
+            .title-icon, .computer-icon {
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <img src="OJ 3.png" alt="Bannière L'Odyssée Juridique" class="banner">
+    
+    <header>
+        <h1>
+            <i class="fas fa-pen-nib title-icon"></i>
+            Exercices et méthodologie juridiques
+            <div class="computer-icon"></div>
+        </h1>
+    </header>
+    
+    <div class="intro">
+        <p>La maîtrise du droit passe par la pratique. Ces exercices méthodologiques vous guident pas à pas dans l'apprentissage des techniques juridiques fondamentales, depuis la lecture d'une décision jusqu'à la résolution de cas complexes.</p>
+        
+        <p>Chaque section propose des exercices progressifs, allant de la découverte à la maîtrise, avec des corrigés détaillés qui révèlent la logique juridique sous-jacente.</p>
+        
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="#exercices" class="exercise-link">Commencer les exercices <i class="fas fa-chevron-down"></i></a>
+        </div>
+    </div>
+    
+    <div id="exercices">
+        <div class="section-divider">
+            <span>Fondamentaux</span>
+        </div>
+        
+        <div class="grid">
+            <div class="exercise-card">
+                <div class="exercise-content">
+                    <div class="exercise-icon"><i class="fas fa-gavel"></i></div>
+                    <h2>Lire une décision de justice</h2>
+                    <p>Apprenez à identifier les éléments clés d'un jugement ou d'un arrêt : faits, procédure, moyens, motivation et dispositif.</p>
+                    <a href="#" class="exercise-link">Pratiquer <i class="fas fa-chevron-right"></i></a>
+                </div>
+            </div>
+            
+            <div class="exercise-card">
+                <div class="exercise-content">
+                    <div class="exercise-icon"><i class="fas fa-search"></i></div>
+                    <h2>Comprendre la dimension juridique d'une situation</h2>
+                    <p>Développez votre regard juridique pour identifier les questions de droit dans des situations concrètes.</p>
+                    <a href="ComprendreDroit.html" class="exercise-link">Pratiquer <i class="fas fa-chevron-right"></i></a>
+                </div>
+            </div>
+            
+            <div class="exercise-card">
+                <div class="exercise-content">
+                    <div class="exercise-icon"><i class="fas fa-book"></i></div>
+                    <h2>Comprendre ce qu'est le droit</h2>
+                    <p>Exercices pour appréhender la nature des règles juridiques et leur articulation dans le système juridique.</p>
+                    <a href="QuidDroit.html" class="exercise-link">Pratiquer <i class="fas fa-chevron-right"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section-divider">
+            <span>Application</span>
+        </div>
+        
+        <div class="grid">
+            <div class="exercise-card">
+                <div class="exercise-content">
+                    <div class="exercise-icon"><i class="fas fa-balance-scale"></i></div>
+                    <h2>Appliquer le droit - Principes généraux</h2>
+                    <p>Méthodologie pour résoudre des problèmes juridiques en identifiant la règle applicable et en l'appliquant aux faits.</p>
+                    <a href="#" class="exercise-link">Pratiquer <i class="fas fa-chevron-right"></i></a>
+                </div>
+            </div>
+            
+            <div class="exercise-card">
+                <div class="exercise-content">
+                    <div class="exercise-icon"><i class="fas fa-file-contract"></i></div>
+                    <h2>Appliquer le droit en <strong>CAS PRATIQUES</strong></h2>
+                    <p>Mettez en pratique vos connaissances sur des cas concrets couvrant différentes branches du droit.</p>
+                    <a href="#" class="exercise-link">Pratiquer <i class="fas fa-chevron-right"></i></a>
+                </div>
+            </div>
+            
+            <div class="exercise-card">
+                <div class="exercise-content">
+                    <div class="exercise-icon"><i class="fas fa-comment-alt"></i></div>
+                    <h2>Commenter une décision de justice</h2>
+                    <p>Techniques pour analyser et critiquer une décision judiciaire, avec des exercices guidés.</p>
+                    <a href="#" class="exercise-link">Pratiquer <i class="fas fa-chevron-right"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section-divider">
+            <span>Outils et culture</span>
+        </div>
+        
+        <div class="grid">
+            <div class="exercise-card">
+                <div class="exercise-content">
+                    <div class="exercise-icon"><i class="fas fa-code"></i></div>
+                    <h2>Chercher avec un code</h2>
+                    <p>Méthodes efficaces pour naviguer dans les codes juridiques et trouver les articles pertinents.</p>
+                    <a href="#" class="exercise-link">Pratiquer <i class="fas fa-chevron-right"></i></a>
+                </div>
+            </div>
+            
+            <div class="exercise-card">
+                <div class="exercise-content">
+                    <div class="exercise-icon"><i class="fas fa-landmark"></i></div>
+                    <h2>Développer sa culture juridique</h2>
+                    <p>Exercices pour approfondir votre connaissance de l'histoire du droit et des grands concepts juridiques.</p>
+                    <a href="#" class="exercise-link">Pratiquer <i class="fas fa-chevron-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2023 L'Odyssée Juridique - Tous droits réservés | Une exploration des architectures du droit</p>
+    </footer>
+</div>
+</body>
+</html>

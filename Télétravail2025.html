@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encadrement juridique du télétravail | Billet d'actualité</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --noir: #1a1a1a;
+            --beige: #f8f5f0;
+            --bleu: #4a6fa5;
+            --ocre: #d28c4e;
+            --vert: #5a9878;
+            --blanc-transparent: rgba(255, 255, 255, 0.92);
+            --gris-clair: #f0f0f0;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--beige);
+            color: var(--noir);
+            line-height: 1.8;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px 60px;
+        }
+        
+        .banner {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            margin-bottom: 40px;
+            border-bottom: 4px solid var(--ocre);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .banner-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            color: white;
+        }
+        
+        .banner-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin: 0 0 15px;
+            letter-spacing: 1px;
+            max-width: 800px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .article-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            font-size: 0.95rem;
+            color: rgba(255,255,255,0.9);
+        }
+        
+        .article-meta div {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .article-meta i {
+            color: var(--ocre);
+        }
+        
+        .article-category {
+            display: inline-block;
+            padding: 4px 15px;
+            background-color: rgba(210, 140, 78, 0.25);
+            color: var(--ocre);
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .article-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .article-main {
+            background: var(--blanc-transparent);
+            padding: 50px;
+            border-radius: 8px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .article-main:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--bleu), var(--vert));
+        }
+        
+        .article-main p {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .article-main h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-weight: 600;
+            margin-top: 50px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--gris-clair);
+            color: var(--bleu);
+        }
+        
+        .article-main h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.7rem;
+            font-weight: 600;
+            margin-top: 40px;
+            margin-bottom: 15px;
+            color: var(--vert);
+        }
+        
+        .stat-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-value {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--bleu);
+            margin: 15px 0;
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--noir);
+            font-weight: 600;
+        }
+        
+        .chart-container {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 40px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .chart-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--vert);
+        }
+        
+        .quote {
+            background: linear-gradient(to right, rgba(90, 122, 152, 0.1), transparent);
+            border-left: 4px solid var(--bleu);
+            padding: 25px;
+            margin: 40px 0;
+            font-style: italic;
+            font-size: 1.2rem;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .key-points {
+            padding-left: 20px;
+        }
+        
+        .key-points li {
+            margin-bottom: 15px;
+            position: relative;
+        }
+        
+        .key-points li::marker {
+            color: var(--ocre);
+            font-size: 1.2em;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 100px;
+            padding: 30px;
+            color: #777;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 768px) {
+            .banner {
+                height: 300px;
+            }
+            
+            .banner-title {
+                font-size: 2.5rem;
+            }
+            
+            .stat-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .article-main {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="banner" style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1528424263151-1b3e3f7e6f04?auto=format&fit=crop&w=1400&q=80') center/cover;">
+        <div class="banner-overlay">
+            <span class="article-category">Actualité juridique</span>
+            <h1 class="banner-title">Encadrement juridique du télétravail : état des lieux, jurisprudence et enjeux</h1>
+            <div class="article-meta">
+                <div><i class="fas fa-calendar-alt"></i> Publié le 12 août 2025</div>
+                <div><i class="fas fa-clock"></i> Temps de lecture : 10 min</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="article-content">
+        <div class="article-main">
+            <p>Le télétravail, désormais ancré dans l'organisation du travail en France et en Europe, requiert un encadrement juridique à la fois souple et protecteur. Cet article propose un tour d'horizon des règles applicables, des décisions récentes et des enjeux politiques, sociaux et philosophiques qui entourent cette mutation.</p>
+            
+            <h2>1. Le cadre légal français : principes et dispositifs</h2>
+            
+            <p>En France, le télétravail est encadré par le Code du travail. Sa mise en place privilégie la négociation collective (accord d'entreprise ou d'une branche), suivie, à défaut, d'une charte élaborée après consultation du CSE. À défaut d'accord collectif, l'instauration du télétravail repose sur un accord individuel entre l'employeur et le salarié.</p>
+            
+            <p>Les réformes récentes ont assoupli certaines formalités : le télétravail peut être mis en œuvre sans modification systématique du contrat de travail, via un avenant ou une charte. Néanmoins, la jurisprudence rappelle la nécessité d'indiquer des modalités claires (modalités de mise en place, conditions de retour en présentiel, modalités de contrôle du temps).</p>
+            
+            <h2>2. Obligations de l'employeur et droits du salarié</h2>
+
+            <p>L'employeur conserve la responsabilité en matière de santé et sécurité au travail, même lorsque le salarié travaille à distance. Le médecin du travail joue un rôle central dans l'évaluation du télétravail comme mesure d'adaptation ou de reclassement. Les décisions récentes confirment que l'employeur doit tenir compte des recommandations médicales.</p>
+
+            <p>Sur le plan matériel et financier, si l'obligation de prise en charge des dépenses liées au télétravail est aujourd'hui modulable (indemnités, forfaits), les tribunaux admettent des demandes de salariés quand les coûts sont manifestement supportés par ces derniers.</p>
+
+            <p>Enfin, le contrôle du temps de travail doit respecter le droit au repos et à la vie privée ; le droit à la déconnexion figure désormais comme principe concret, fréquemment précisé par accord collectif ou charte d'entreprise.</p>
+
+            <div class="quote">
+                "Le domicile reste un refuge personnel : le droit doit préserver la sphère privée même si le travail s'y immisce." 
+            </div>
+
+            <h3>Points clés à retenir pour l'employeur</h3>
+            <ul class="key-points">
+                <li>Formaliser le dispositif (accord, charte ou avenant) ;</li>
+                <li>Assumer la responsabilité santé/sécurité et documenter les évaluations ;</li>
+                <li>Définir une politique de prise en charge des coûts et indemnités ;</li>
+                <li>Mettre en place des règles claires pour le contrôle du temps et le droit à la déconnexion.</li>
+            </ul>
+
+            <h2>3. Jurisprudence récente : tracés et frontières</h2>
+
+            <p>La jurisprudence des dernières années a posé des bornes importantes :
+            </p>
+            <ul class="key-points">
+                <li>Sanction de pratiques de surveillance disproportionnées (atteinte à la vie privée) ;</li>
+                <li>Considération stricte des avis du médecin du travail pour l'organisation du poste ;</li>
+                <li>Rappel de la nécessité de clauses ou d'avenants précisant les modalités quand l'accord collectif est absent.</li>
+            </ul>
+
+            <h2>4. Télétravail transfrontalier et régulation européenne</h2>
+
+            <p>Le travail à distance depuis un autre État membre soulève des questions de droit applicable, d'imposition et de sécurité sociale. Les entreprises doivent vérifier la durée, la permanence et les règles fiscales locales. Par ailleurs, les initiatives européennes relatives au travail de plateforme et à la gestion algorithmique influencent l'encadrement du télétravail — notamment en matière de transparence des outils de surveillance et d'évaluation automatisée.</p>
+
+            <h2>5. Enjeux philosophiques et politiques (accessible)</h2>
+
+            <p>Au-delà des règles, le télétravail transforme le rapport au travail et à l'espace domestique. Quatre pistes de réflexion :</p>
+            <ul class="key-points">
+                <li><strong>Autonomie réelle vs autonomie formelle</strong> : la loi peut garantir des droits, mais l'autonomie effective dépend des pratiques managériales et des contraintes numériques ;</li>
+                <li><strong>Domicile et sphère privée</strong> : préserver l'intimité face à la tentation d'une surveillance constante ;</li>
+                <li><strong>Solidarité et redistribution</strong> : compenser les coûts déplacés vers les ménages (énergie, connexion, espace) par des mécanismes collectifs ;</li>
+                <li><strong>Inégalités</strong> : penser les politiques publiques pour éviter que le télétravail n'accentue la ségrégation socio-spatiale.</li>
+            </ul>
+
+            <h2>6. Recommandations pratiques</h2>
+
+            <p>Pour les acteurs concernés :</p>
+            <ul class="key-points">
+                <li><strong>Employeurs</strong> : contractualiser, documenter, former les managers, prévoir une politique claire de contrôle et de déconnexion ;</li>
+                <li><strong>Salariés</strong> : exiger des engagements écrits (avenant/charte), garder trace des échanges sur la prise en charge des frais, solliciter le médecin du travail en cas de difficultés ;</li>
+                <li><strong>Décideurs publics</strong> : encourager les accords collectifs, soutenir les PME dans la mise en conformité, envisager des mesures compensatoires pour les coûts du télétravail.</li>
+            </ul>
+
+            <div class="stat-container">
+                <div class="stat-card">
+                    <div class="stat-value">68%</div>
+                    <div class="stat-label">des entreprises déclarent proposer du télétravail régulier</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">54%</div>
+                    <div class="stat-label">des salariés souhaitent un modèle hybride durable</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">79%</div>
+                    <div class="stat-label">des RH estiment que la formalisation est insuffisante</div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-title">Modalités de télétravail par secteur (France, 2025)</div>
+                <canvas id="teleworkChart"></canvas>
+            </div>
+
+            <h2>7. Conclusion — un équilibre à cultiver</h2>
+
+            <p>Le droit encadre désormais le télétravail avec des outils variés : négociation collective, chartes, avenants et jurisprudence. Ces instruments offrent une protection réelle mais nécessitent une mise en œuvre concrète et une évolution continue pour répondre aux transformations techniques et sociales. Le défi politique reste d'articuler sécurité juridique, protection sociale et adaptation managériale afin d'assurer autonomie, dignité et égalité pour tous les travailleurs.</p>
+
+            <p style="font-size:0.95rem;color:#555;margin-top:30px;">Sources : textes du Code du travail et doctrine récente, décisions de jurisprudence 2023–2025, rapports DARES et analyses européennes sur le télétravail et le travail de plateforme.</p>
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2025 Billet Juridique — Encadrement du télétravail</p>
+    </footer>
+</div>
+
+<script>
+    // Graphique - modalités sectorielles
+    const ctx = document.getElementById('teleworkChart').getContext('2d');
+    const teleworkChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Services', 'Finance', 'Industrie', 'Éducation', 'Santé', 'Admin publique'],
+            datasets: [{
+                label: '% postes télétravaillables',
+                data: [82, 74, 23, 40, 18, 35],
+                backgroundColor: [
+                    'rgba(74, 111, 165, 0.7)',
+                    'rgba(90, 152, 120, 0.7)',
+                    'rgba(210, 140, 78, 0.7)',
+                    'rgba(74, 111, 165, 0.5)',
+                    'rgba(90, 152, 120, 0.5)',
+                    'rgba(210, 140, 78, 0.5)'
+                ],
+                borderColor: [
+                    'rgba(74, 111, 165, 1)',
+                    'rgba(90, 152, 120, 1)',
+                    'rgba(210, 140, 78, 1)',
+                    'rgba(74, 111, 165, 1)',
+                    'rgba(90, 152, 120, 1)',
+                    'rgba(210, 140, 78, 1)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100
+                }
+            }
+        }
+    });
+</script>
+</body>
+</html>
