@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Droit Humanitaire International : Guide Essentiel</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+    --red-primary: #c62828;
+    --red-secondary: #e53935;
+    --red-light: #ffcdd2;
+    --gray-dark: #37474f;
+    --gray-light: #eceff1;
+    --white: #ffffff;
+    --section-bg: #fafafa;
+    --text: #263238;
+    --border: #cfd8dc;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.7;
+    color: var(--text);
+    background: linear-gradient(135deg, #f5f5f5 0%, #eeeeee 100%);
+    padding: 20px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    background-color: var(--white);
+    border-radius: 15px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+}
+
+header {
+    background: linear-gradient(120deg, var(--red-primary), #b71c1c);
+    color: white;
+    padding: 60px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.header-pattern {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.2)" fill-opacity="1" d="M0,288L48,272C96,256,192,224,288,197.3C384,171,480,149,576,165.3C672,181,768,235,864,250.7C960,267,1056,245,1152,224C1248,203,1344,181,1392,170.7L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+h1 {
+    font-size: 2.8rem;
+    margin-bottom: 15px;
+    position: relative;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.subtitle {
+    font-size: 1.3rem;
+    font-weight: 300;
+    max-width: 800px;
+    margin: 0 auto;
+    color: rgba(255, 255, 255, 0.9);
+    position: relative;
+}
+
+.intro {
+    background: linear-gradient(to right, #ffebee, #ffccbc);
+    padding: 40px;
+    border-radius: 0 0 15px 15px;
+    margin-bottom: 30px;
+    position: relative;
+    border-top: 4px solid var(--red-primary);
+}
+
+.intro p {
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+}
+
+.highlight {
+    background: linear-gradient(to right, #ffcdd2, #ffccbc);
+    padding: 3px 8px;
+    font-weight: bold;
+    color: #000;
+    border-radius: 4px;
+    border-left: 3px solid var(--red-primary);
+}
+
+.section {
+    background-color: var(--section-bg);
+    padding: 35px;
+    border-radius: 10px;
+    margin: 0 30px 40px;
+    position: relative;
+    border-left: 5px solid var(--red-primary);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+h2 {
+    color: var(--red-primary);
+    margin-top: 0;
+    margin-bottom: 25px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+    position: relative;
+    font-size: 1.8rem;
+}
+
+h2::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100px;
+    height: 4px;
+    background: var(--red-secondary);
+}
+
+h3 {
+    color: var(--red-primary);
+    margin-top: 30px;
+    margin-bottom: 18px;
+    position: relative;
+    padding-left: 15px;
+}
+
+h3::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--red-secondary);
+}
+
+ul, ol {
+    padding-left: 30px;
+    margin-bottom: 25px;
+}
+
+li {
+    margin-bottom: 12px;
+    position: relative;
+    padding-left: 15px;
+}
+
+li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 8px;
+    height: 8px;
+    background: var(--red-secondary);
+    border-radius: 50%;
+}
+
+.timeline-container {
+    position: relative;
+    margin: 35px 0;
+    padding-left: 20px;
+    border-left: 3px solid var(--red-primary);
+}
+
+.timeline-item {
+    margin-bottom: 30px;
+    position: relative;
+    padding-left: 35px;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -11px;
+    top: 5px;
+    width: 18px;
+    height: 18px;
+    background: white;
+    border: 3px solid var(--red-primary);
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.timeline-item h4 {
+    color: var(--red-primary);
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.principles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin: 35px 0;
+}
+
+.principle-card {
+    background: #ffebee;
+    border-radius: 10px;
+    padding: 25px;
+    border-left: 4px solid var(--red-primary);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: all 0.4s ease;
+}
+
+.principle-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.principle-card h4 {
+    display: flex;
+    align-items: center;
+    color: var(--red-primary);
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.principle-card h4 i {
+    margin-right: 12px;
+    background: var(--red-primary);
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.quote {
+    font-style: italic;
+    padding: 25px;
+    border-left: 4px solid var(--red-primary);
+    background-color: rgba(198, 40, 40, 0.07);
+    margin: 30px 0;
+    border-radius: 0 10px 10px 0;
+    position: relative;
+}
+
+.quote::before {
+    content: "“";
+    position: absolute;
+    top: -20px;
+    left: 10px;
+    font-size: 5rem;
+    color: var(--red-primary);
+    opacity: 0.2;
+    font-family: Georgia, serif;
+}
+
+.quote p {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.quote-author {
+    text-align: right;
+    font-weight: bold;
+    color: var(--red-primary);
+    font-style: normal;
+}
+
+.protections-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin: 35px 0;
+}
+
+.protection-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 25px;
+    border: 2px solid var(--red-light);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    border-top: 5px solid var(--red-primary);
+}
+
+.protection-card h4 {
+    display: flex;
+    align-items: center;
+    color: var(--red-primary);
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.protection-card h4 i {
+    margin-right: 12px;
+    color: var(--red-primary);
+    font-size: 1.5rem;
+}
+
+.comparison {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin: 35px 0;
+}
+
+.comparison-box {
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border-top: 4px solid var(--red-primary);
+    background: #fff;
+}
+
+.comparison-box h4 {
+    text-align: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--border);
+    color: var(--red-primary);
+}
+
+.conclusion {
+    background: linear-gradient(135deg, #b71c1c, var(--red-primary));
+    color: white;
+    padding: 50px;
+    border-radius: 15px;
+    margin: 40px 30px 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.conclusion::before {
+    content: "\f0f3"; /* Font Awesome bell icon */
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    font-size: 150px;
+    color: white;
+    opacity: 0.1;
+    transform: rotate(-15deg);
+}
+
+.conclusion h2 {
+    color: white;
+    border-bottom: 2px solid var(--red-secondary);
+}
+
+.conclusion h2::after {
+    background: var(--red-secondary);
+}
+
+.conclusion ul li::before {
+    background: var(--red-secondary);
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #777;
+    font-size: 0.95rem;
+    border-top: 1px solid var(--border);
+    background-color: rgba(0, 0, 0, 0.02);
+}
+
+.guide-section {
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    padding: 40px;
+    border-radius: 15px;
+    margin: 40px 30px;
+    position: relative;
+    border: 2px dashed var(--red-primary);
+}
+
+.guide-section h2 {
+    text-align: center;
+    border: none;
+    margin-bottom: 30px;
+}
+
+.guide-section h2::after {
+    display: none;
+}
+
+.step-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.step-card {
+    background: white;
+    border-radius: 10px;
+    padding: 25px;
+    width: 300px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.step-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.step-number {
+    background: var(--red-primary);
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.step-card h4 {
+    color: var(--red-primary);
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+@media (max-width: 768px) {
+    .section {
+        margin: 0 15px 30px;
+        padding: 25px;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+    
+    .intro {
+        padding: 30px 20px;
+    }
+    
+    .conclusion {
+        padding: 30px 20px;
+        margin: 30px 15px 15px;
+    }
+    
+    .guide-section {
+        padding: 30px 20px;
+        margin: 30px 15px;
+    }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+    <div class="header-pattern"></div>
+    <h1>Droit Humanitaire International</h1>
+    <p class="subtitle">Le cadre juridique de l'humanité en temps de conflit</p>
+</header>
+
+<div class="intro">
+    <p>Dans le chaos des conflits armés, le droit humanitaire international (DHI) représente la voix de l'humanité. Ce corps de règles unique cherche à limiter les effets des hostilités en protégeant les personnes qui ne participent pas ou plus aux combats et en restreignant les moyens et méthodes de guerre.</p>
+    <p>Également connu sous le nom de "droit des conflits armés" ou "droit de la guerre", le DHI est né de la volonté d'humaniser la guerre, aussi paradoxal que cela puisse paraître. Il constitue un équilibre délicat entre la nécessité militaire et les exigences humanitaires.</p>
+    <p>Ce guide explore les <span class="highlight">principes fondamentaux, les règles essentielles et les mécanismes de mise en œuvre</span> du droit humanitaire, ainsi que ses liens avec le droit international des droits de l'homme et la philosophie juridique.</p>
+</div>
+
+<div class="section">
+    <h2>I. Genèse et Fondements du Droit Humanitaire</h2>
+    <p>Le droit humanitaire moderne est né sur les champs de bataille du XIXe siècle, mais ses racines remontent aux civilisations anciennes qui avaient déjà établi des règles pour humaniser la guerre.</p>
+    
+    <div class="timeline-container">
+        <div class="timeline-item">
+            <h4>1864 : Première Convention de Genève</h4>
+            <p>Initiée par Henry Dunant après la bataille de Solférino, cette convention établit la protection des blessés de guerre et crée le Comité international de la Croix-Rouge (CICR).</p>
+        </div>
+        
+        <div class="timeline-item">
+            <h4>1899 & 1907 : Conventions de La Haye</h4>
+            <p>Ces traités codifient les lois et coutumes de la guerre, limitant les moyens de nuire à l'ennemi et établissant les premiers principes de distinction entre combattants et civils.</p>
+        </div>
+
+        <div class="timeline-item">
+            <h4>1949 : Quatre Conventions de Genève</h4>
+            <p>Adoptées après les horreurs de la Seconde Guerre mondiale, elles protègent:
+                <ul>
+                    <li>Les blessés et malades des forces armées</li>
+                    <li>Les naufragés</li>
+                    <li>Les prisonniers de guerre</li>
+                    <li>Les civils en temps de guerre</li>
+                </ul>
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h4>1977 : Protocoles additionnels</h4>
+            <p>Ces protocoles adaptent le droit humanitaire aux conflits contemporains, notamment en renforçant la protection des civils dans les conflits internationaux (Protocole I) et non internationaux (Protocole II).</p>
+        </div>
+    </div>
+    
+    <div class="quote">
+        <p>"Le droit humanitaire est l'expression juridique de la valeur fondamentale selon laquelle même les ennemis ont une dignité humaine intrinsèque qui doit être respectée."</p>
+        <p class="quote-author">Kofi Annan, ancien Secrétaire général des Nations Unies</p>
+    </div>
+</div>
+
+<div class="section">
+    <h2>II. Les Principes Cardinaux du Droit Humanitaire</h2>
+    <p>Ces principes fondamentaux constituent le socle sur lequel repose l'ensemble des règles du droit humanitaire international :</p>
+    
+    <div class="principles-grid">
+        <div class="principle-card">
+            <h4><i class="fas fa-people-arrows"></i> Distinction</h4>
+            <p>Obligation permanente de faire la distinction entre les combattants et les civils. Les attaques ne doivent être dirigées que contre des objectifs militaires.</p>
+        </div>
+        
+        <div class="principle-card">
+            <h4><i class="fas fa-balance-scale"></i> Proportionnalité</h4>
+            <p>Interdiction des attaques pouvant causer des pertes civiles ou des dommages aux biens civils excessifs par rapport à l'avantage militaire concret et direct attendu.</p>
+        </div>
+
+        <div class="principle-card">
+            <h4><i class="fas fa-user-injured"></i> Interdiction des maux superflus</h4>
+            <p>Interdiction d'employer des armes ou des méthodes de guerre de nature à causer des maux superflus ou des souffrances inutiles.</p>
+        </div>
+
+        <div class="principle-card">
+            <h4><i class="fas fa-hand-holding-medical"></i> Humanité</h4>
+            <p>Obligation de traiter humainement toutes les personnes qui ne participent pas ou plus aux hostilités, sans aucune distinction défavorable.</p>
+        </div>
+
+        <div class="principle-card">
+            <h4><i class="fas fa-tasks"></i> Nécessité militaire</h4>
+            <p>Les actes de guerre doivent être nécessaires pour atteindre un objectif militaire légitime et ne pas être prohibés par le droit humanitaire.</p>
+        </div>
+    </div>
+</div>
+
+<div class="guide-section">
+    <h2>Guide Pratique : Mode d'Emploi du Droit Humanitaire</h2>
+    <div class="step-container">
+        <div class="step-card">
+            <div class="step-number">1</div>
+            <h4>Identifier le type de conflit</h4>
+            <p>Déterminer s'il s'agit d'un conflit armé international (entre États) ou non international (entre forces gouvernementales et groupes armés, ou entre groupes armés). Cette distinction détermine les règles applicables.</p>
+        </div>
+        
+        <div class="step-card">
+            <div class="step-number">2</div>
+            <h4>Déterminer le statut des personnes</h4>
+            <p>Identifier si les personnes sont combattants, civils, personnel médical, prisonniers de guerre ou autres personnes protégées. Le statut détermine les droits et protections.</p>
+        </div>
+        
+        <div class="step-card">
+            <div class="step-number">3</div>
+            <h4>Évaluer la licéité des armes</h4>
+            <p>Vérifier si les armes et méthodes de guerre employées sont conformes au droit humanitaire (interdiction des armes chimiques, biologiques, des mines antipersonnel, etc.).</p>
+        </div>
+        
+        <div class="step-card">
+            <div class="step-number">4</div>
+            <h4>Appliquer les principes fondamentaux</h4>
+            <p>Respecter en toutes circonstances les principes de distinction, proportionnalité, précaution et humanité dans la conduite des hostilités.</p>
+        </div>
+        
+        <div class="step-card">
+            <div class="step-number">5</div>
+            <h4>Garantir l'accès humanitaire</h4>
+            <p>Autoriser et faciliter le passage rapide et sans entrave de l'aide humanitaire destinée aux populations civiles dans le besoin.</p>
+        </div>
+    </div>
+</div>
+
+<div class="section">
+    <h2>III. Les Personnes Protégées et leurs Droits</h2>
+    <p>Le droit humanitaire accorde une protection spécifique à différentes catégories de personnes vulnérables en temps de conflit :</p>
+    
+    <div class="protections-container">
+        <div class="protection-card">
+            <h4><i class="fas fa-user"></i> Civils</h4>
+            <p>Les personnes civiles ne doivent jamais être la cible d'attaques. Elles ont droit à la protection contre les dangers des opérations militaires et doivent avoir accès à la nourriture, aux soins médicaux et à d'autres formes d'aide.</p>
+        </div>
+        
+        <div class="protection-card">
+            <h4><i class="fas fa-first-aid"></i> Blessés et malades</h4>
+            <p>Toute personne blessée ou malade, qu'elle soit civile ou militaire, doit être recueillie et soignée sans discrimination. Le personnel et les unités sanitaires doivent être respectés et protégés.</p>
+        </div>
+
+        <div class="protection-card">
+            <h4><i class="fas fa-user-shield"></i> Prisonniers de guerre</h4>
+            <p>Les combattants capturés doivent être traités avec humanité. Ils ont droit à des conditions de détention décentes, à des contacts avec leur famille, et ne doivent pas être soumis à la torture ou aux traitements dégradants.</p>
+        </div>
+
+        <div class="protection-card">
+            <h4><i class="fas fa-child"></i> Enfants</h4>
+            <p>Les enfants bénéficient d'une protection spéciale. Le recrutement d'enfants de moins de 15 ans est interdit. Ils doivent être évacués des zones de combat et recevoir une éducation.</p>
+        </div>
+
+        <div class="protection-card">
+            <h4><i class="fas fa-female"></i> Femmes</h4>
+            <p>Les femmes sont protégées contre le viol, la prostitution forcée et toute forme d'attentat à la pudeur. Les femmes détenues doivent être gardées dans des locaux séparés des hommes.</p>
+        </div>
+
+        <div class="protection-card">
+            <h4><i class="fas fa-users"></i> Personnes déplacées</h4>
+            <p>Les personnes forcées de fuir leur foyer ont droit à une protection et une assistance. Elles doivent pouvoir retourner volontairement chez elles dans la sécurité et la dignité.</p>
+        </div>
+    </div>
+</div>
+
+<div class="section">
+    <h2>IV. Mise en Œuvre et Défis Contemporains</h2>
+    <p>Le droit humanitaire fait face à des défis majeurs dans les conflits modernes :</p>
+    
+    <div class="comparison">
+        <div class="comparison-box">
+            <h4><i class="fas fa-robot"></i> Nouvelles technologies</h4>
+            <ul>
+                <li>Armes autonomes : nécessité de garantir un contrôle humain significatif</li>
+                <li>Cyberguerre : difficulté d'appliquer les principes de distinction et proportionnalité</li>
+                <li>Guerre spatiale : besoin d'un cadre juridique pour les activités militaires dans l'espace</li>
+            </ul>
+        </div>
+        
+        <div class="comparison-box">
+            <h4><i class="fas fa-users-slash"></i> Acteurs non-étatiques</h4>
+            <ul>
+                <li>Groupes armés parfois peu structurés et non formés au DHI</li>
+                <li>Difficultés de mise en œuvre dans les conflits asymétriques</li>
+                <li>Problème de l'application du DHI aux groupes terroristes</li>
+            </ul>
+        </div>
+
+        <div class="comparison-box">
+            <h4><i class="fas fa-globe-americas"></i> Conflits prolongés</h4>
+            <ul>
+                <li>Défis de l'application du DHI dans les conflits de longue durée</li>
+                <li>Protection des droits économiques et sociaux pendant les conflits</li>
+                <li>Responsabilité de protéger et interventions humanitaires</li>
+            </ul>
+        </div>
+    </div>
+
+    <h3>Mécanismes de mise en œuvre</h3>
+    <ul>
+        <li><strong>Mesures nationales :</strong> Incorporation dans le droit interne, formation des forces armées, sanctions pénales</li>
+        <li><strong>Rôle du CICR :</strong> Visite des prisonniers, actions d'assistance, promotion du DHI</li>
+        <li><strong>Cour Pénale Internationale :</strong> Jugement des crimes de guerre, crimes contre l'humanité et génocide</li>
+        <li><strong>Commissions d'enquête :</strong> Établies par l'ONU pour documenter les violations</li>
+    </ul>
+</div>
+
+<div class="conclusion">
+    <h2>Conclusion : Le Droit Humanitaire dans l'Écosystème Juridique Mondial</h2>
+    <p>Le droit humanitaire international constitue un pilier essentiel du droit international public, témoignant de la capacité de l'humanité à créer des règles communes même dans les situations les plus extrêmes.</p>
+    
+    <h3>Intersections avec d'autres domaines juridiques</h3>
+    <ul>
+        <li><strong>Droit international public :</strong> Le DHI s'inscrit dans le système plus large des relations interétatiques, mais avec une spécificité normative adaptée aux conflits armés.</li>
+        <li><strong>Droits de l'homme :</strong> Complémentarité avec le DHI, particulièrement en matière de protection des personnes. Le droit international des droits de l'homme continue de s'appliquer pendant les conflits, sauf dérogations spécifiques.</li>
+        <li><strong>Droit comparé :</strong> L'étude des différentes manières dont les États incorporent et mettent en œuvre le DHI dans leurs systèmes juridiques nationaux révèle des approches culturelles et politiques distinctes de l'humanité en guerre.</li>
+    </ul>
+    
+    <h3>Perspectives philosophiques</h3>
+    <p>Le droit humanitaire interroge fondamentalement la nature du droit et son rôle dans les sociétés humaines :</p>
+    <ul>
+        <li><strong>Théorie du droit naturel :</strong> Le DHI incarne l'idée de normes universelles qui transcendent les systèmes juridiques positifs</li>
+        <li><strong>Positivisme juridique :</strong> Le DHI comme création volontaire des États pour réguler leurs relations même dans le conflit</li>
+        <li><strong>Éthique de la guerre juste :</strong> Le DHI comme tentative de codification juridique des principes éthiques sur la licéité de la guerre (jus ad bellum) et la conduite de la guerre (jus in bello)</li>
+    </ul>
+    
+    <p>Dans un monde marqué par des conflits complexes et des crises humanitaires croissantes, le droit humanitaire reste une lueur d'espoir. Son renforcement et son respect effectif constituent un impératif moral et juridique pour la communauté internationale. Comme l'affirmait le juriste René-Jean Wilhelm : <span class="highlight">"Le droit humanitaire est la conscience du droit des gens"</span>.</p>
+</div>
+
+<footer>
+    <p>Guide pédagogique sur le droit humanitaire international - © 2024</p>
+    <p>Sources : Conventions de Genève et leurs Protocoles additionnels, Comité international de la Croix-Rouge, jurisprudence des tribunaux internationaux.</p>
+</footer>
+</div>
+</body>
+</html>
